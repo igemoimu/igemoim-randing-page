@@ -9,7 +9,7 @@ const activities = [
     id: 'activity-gamejam',
     code: '01',
     title: 'GAME JAM',
-    subtitle: '1박 2일 집중 게임 제작 · 모집 12.03–12.12',
+    subtitle: '무박 2일 집중 게임 제작 · 모집 12.03–12.12',
     desc: '국민대학교 미래관 자율주행스튜디오에서 같은 주제로 현장에서 팀을 꾸려 플레이할 수 있는 게임을 완성합니다. (12.19 12:00 제출 마감 · 12:00–14:00 발표·심사 · 15:00 폐회)',
     when: '12.18–12.19 · 참가 신청',
     href: GAME_JAM_FORM_URL,
