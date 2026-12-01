@@ -94,11 +94,7 @@ function App() {
                   GAME JAM ’26
                 </span>
                 <span className="truncate font-medium text-white/90 group-hover:text-white">
-                  12.18–19 1박 2일 게임잼 참가자 모집 중
-                  <span className="hidden text-white/55 md:inline">
-                    {' '}
-                    · 국민대 학생 대상 · 3식·다과 제공 (12.03–12.12)
-                  </span>
+                  12.18–19 1박 2일 게임잼 참가자 모집 중 (12.03–12.12)
                 </span>
                 <span className="shrink-0 font-mono-tech text-[11px] font-semibold text-[#ccff00] transition-transform group-hover:translate-x-0.5">
                   신청하기 ↗
