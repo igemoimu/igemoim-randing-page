@@ -229,7 +229,6 @@ function Overview({
                           key={topic.title}
                           className="text-[16px] font-semibold leading-6 text-white transition-colors group-hover:text-[#38d6f5]"
                         >
-                          {session.topics.length > 1 ? '· ' : ''}
                           {topic.title}
                         </li>
                       ))}
