@@ -313,10 +313,7 @@ function App() {
               id="about-h"
               className="font-display mt-4 max-w-4xl text-[clamp(28px,4.2vw,54px)] font-semibold leading-[1.15] tracking-[-0.03em] text-white"
             >
-              같이 만들고 끝까지 완성합니다.{' '}
-              <span className="text-[#8b95a7]">
-                아이디어만 쌓아두지 않고, 직접 해볼 수 있는 게임을 남깁니다.
-              </span>
+              이게모임
             </h2>
 
             <div className="mt-14 grid items-center gap-12 lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)] lg:gap-16">
@@ -386,7 +383,7 @@ function App() {
                   id="crew-h"
                   className="font-display mt-3 text-[clamp(30px,4vw,52px)] font-semibold leading-[1.08] tracking-[-0.03em] text-white"
                 >
-                  네 개의 파트가 하나의 게임을 만듭니다.
+                  역할
                 </h2>
               </div>
               <p className="max-w-md text-[15px] leading-7 text-[#8b95a7]">
