@@ -1,19 +1,14 @@
 import { useState } from 'react'
 import type { ConferenceView } from './ConferenceModal'
 
-export const GAME_JAM_FORM_URL =
-  'https://docs.google.com/forms/d/e/1FAIpQLSdJ62Z7fX1gJ35S7MeTKidlp_VRIgYMZNJ-Qhlp3q5la0J3eQ/viewform'
-
 const activities = [
   {
     id: 'activity-gamejam',
     code: '01',
     title: 'GAME JAM',
-    subtitle: '무박 2일 집중 게임 제작 · 모집 12.03–12.12',
+    subtitle: '무박 2일 집중 게임 제작',
     desc: '국민대학교 미래관 자율주행스튜디오에서 같은 주제로 현장에서 팀을 꾸려 플레이할 수 있는 게임을 완성합니다.',
-    when: '12.18–12.19 · 참가 신청',
-    href: GAME_JAM_FORM_URL,
-    highlight: true,
+    when: '12.18–12.19',
   },
   {
     id: 'activity-conference',
@@ -22,8 +17,6 @@ const activities = [
     subtitle: '정기 밋업 · 발표 · 네트워킹',
     desc: '부원 발표와 데모 시연, 자유 네트워킹으로 개발 경험과 실무 이야기를 나눕니다.',
     when: 'EVERY LAST WEDNESDAY',
-    href: null,
-    highlight: false,
   },
   {
     id: 'activity-review',
@@ -32,23 +25,20 @@ const activities = [
     subtitle: '정기 모임 · 발표 · 빌드 피드백',
     desc: '매주 수요일 모여 진행 중인 빌드와 기획을 공유하고, 게임 개발에 관한 발표와 피드백을 나눕니다.',
     when: 'EVERY WEDNESDAY',
-    href: null,
-    highlight: false,
   },
 ] as const
 
 const editions = {
   gamejam: {
-    tag: 'GAME JAM ’26 · RECRUITING',
+    tag: 'GAME JAM ’26 · 12.18–19',
     tabLabel: 'GAME JAM',
-    label: '2026 동계 게임잼 참가 신청',
+    label: '2026 동계 게임잼',
     date: '2026. 12. 18.(금) 18:00 – 12. 19.(토) 15:00',
-    place: '미래관 자율주행스튜디오 · 모집 12.03–12.12',
+    place: '미래관 자율주행스튜디오 · 신청 마감',
     poster: '/gamejam-poster-2026.webp',
     width: 1080,
     height: 1527,
-    alt: '이게모임 2026 동계 게임잼 포스터, 12월 18일부터 19일, 국민대학교 미래관 자율주행스튜디오, 모집 기간 12월 3일부터 12일',
-    href: GAME_JAM_FORM_URL,
+    alt: '이게모임 2026 동계 게임잼 포스터, 12월 18일부터 19일, 국민대학교 미래관 자율주행스튜디오',
     accent: 'volt' as const,
   },
   vol2: {
@@ -61,7 +51,6 @@ const editions = {
     width: 1080,
     height: 1527,
     alt: '제2회 이게모임 밋업 포스터, 11월 25일 수요일 18시부터 20시, 국민대학교 미래관 611호',
-    href: null,
     accent: 'cyan' as const,
   },
   vol1: {
@@ -74,7 +63,6 @@ const editions = {
     width: 724,
     height: 1024,
     alt: '1회 이게모임 밋업 포스터, 9월 30일 수요일 18시부터 20시, 국민대학교 미래관 611호',
-    href: null,
     accent: 'cyan' as const,
   },
 } as const
@@ -122,44 +110,34 @@ export function ActivitySection({
           <ul className="divide-y divide-white/[0.08] border-y border-white/[0.08]">
             {activities.map((item) => (
               <li key={item.id} id={item.id}>
-                {item.href ? (
-                  <a
-                    href={item.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="group flex w-full flex-col gap-4 py-8 text-left transition-colors duration-200 hover:bg-[#ccff00]/[0.04] md:px-4"
+                {item.id === 'activity-gamejam' ? (
+                  <button
+                    type="button"
+                    onClick={() => setSelectedEdition('gamejam')}
+                    className="group flex w-full flex-col gap-4 py-8 text-left transition-colors duration-200 hover:bg-white/[0.025] md:px-4"
                   >
                     <div className="flex flex-wrap items-center justify-between gap-3">
                       <div className="flex items-baseline gap-4">
-                        <span className="font-mono-tech text-[11px] text-[#ccff00]">
+                        <span className="font-mono-tech text-[11px] text-[#38d6f5]">
                           {item.code}
                         </span>
-                        <span className="font-display text-[clamp(24px,2.4vw,34px)] font-semibold tracking-[-0.025em] text-white transition-colors group-hover:text-[#ccff00]">
+                        <span className="font-display text-[clamp(24px,2.4vw,34px)] font-semibold tracking-[-0.025em] text-white transition-colors group-hover:text-[#38d6f5]">
                           {item.title}
                         </span>
-                        <span className="rounded-full border border-[#ccff00]/45 bg-[#ccff00]/12 px-2.5 py-0.5 font-mono-tech text-[10px] tracking-[0.12em] text-[#ccff00]">
-                          RECRUITING
-                        </span>
                       </div>
-                      <span className="inline-flex items-center gap-2 border-b border-[#ccff00]/60 pb-1 font-mono-tech text-[11px] tracking-[0.06em] text-[#ccff00] transition-colors group-hover:border-white group-hover:text-white">
+                      <span className="font-mono-tech text-[11px] tracking-[0.06em] text-[#8b95a7]">
                         {item.when}
-                        <span
-                          aria-hidden="true"
-                          className="transition-transform duration-200 group-hover:translate-x-0.5"
-                        >
-                          ↗
-                        </span>
                       </span>
                     </div>
                     <div className="pl-0 md:pl-9">
-                      <p className="text-[14px] font-medium text-white/90">
+                      <p className="text-[14px] font-medium text-white/85">
                         {item.subtitle}
                       </p>
                       <p className="mt-1.5 max-w-lg text-[15px] leading-7 text-[#8b95a7]">
                         {item.desc}
                       </p>
                     </div>
-                  </a>
+                  </button>
                 ) : (
                   <button
                     type="button"
@@ -242,25 +220,17 @@ export function ActivitySection({
               </div>
             </div>
 
-            {active.href ? (
-              <a
-                href={active.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={`${active.label} 바로가기`}
-                className="group relative mx-auto w-full max-w-[360px] overflow-hidden rounded-2xl border border-[#ccff00]/30 bg-[#0b0c0e] text-left transition-all duration-300 hover:-translate-y-1 hover:border-[#ccff00]/80 hover:shadow-[0_24px_60px_-20px_rgb(204_255_0/0.28)] lg:mx-0 lg:ml-auto"
-              >
-                <div className="overflow-hidden">
-                  <img
-                    src={active.poster}
-                    alt={active.alt}
-                    width={active.width}
-                    height={active.height}
-                    loading="lazy"
-                    className="block h-auto w-full transition-transform duration-500 ease-out group-hover:scale-[1.025]"
-                  />
-                </div>
-              </a>
+            {selectedEdition === 'gamejam' ? (
+              <div className="relative mx-auto w-full max-w-[360px] overflow-hidden rounded-2xl border border-white/[0.12] bg-[#0b0c0e] lg:mx-0 lg:ml-auto">
+                <img
+                  src={active.poster}
+                  alt={active.alt}
+                  width={active.width}
+                  height={active.height}
+                  loading="lazy"
+                  className="block h-auto w-full"
+                />
+              </div>
             ) : (
               <button
                 type="button"

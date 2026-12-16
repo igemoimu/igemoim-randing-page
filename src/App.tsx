@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { ActivitySection, GAME_JAM_FORM_URL } from './ActivitySection'
+import { ActivitySection } from './ActivitySection'
 import { ConferenceModal, type ConferenceView } from './ConferenceModal'
 import { GamesSection } from './GamesSection'
 import { ReviewModal } from './ReviewModal'
@@ -54,7 +54,6 @@ function App() {
   )
   const [reviewOpen, setReviewOpen] = useState(false)
   const [menuOpen, setMenuOpen] = useState(false)
-  const [bannerOpen, setBannerOpen] = useState(true)
   const [copied, setCopied] = useState(false)
 
   useEffect(() => {
@@ -81,37 +80,6 @@ function App() {
       <div className="film-grain" aria-hidden="true" />
 
       <header className="sticky top-0 z-40 border-b border-white/[0.07] bg-[#06070a]/85 backdrop-blur-md">
-        {bannerOpen ? (
-          <div className="border-b border-[#ccff00]/25 bg-[#0d100a]">
-            <div className="mx-auto flex max-w-[1320px] items-center justify-between gap-3 px-4 py-2 md:px-10">
-              <a
-                href={GAME_JAM_FORM_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group flex min-w-0 flex-1 items-center gap-2.5 text-[12px] sm:text-[13px]"
-              >
-                <span className="inline-flex shrink-0 items-center gap-1.5 rounded-sm bg-[#ccff00] px-2 py-0.5 font-mono-tech text-[10px] font-bold tracking-[0.1em] text-[#06070a]">
-                  GAME JAM ’26
-                </span>
-                <span className="truncate font-medium text-white/90 group-hover:text-white">
-                  12.18–19 무박 2일 게임잼 참가자 모집 중 (12.03–12.12)
-                </span>
-                <span className="shrink-0 font-mono-tech text-[11px] font-semibold text-[#ccff00] transition-transform group-hover:translate-x-0.5">
-                  신청하기 ↗
-                </span>
-              </a>
-              <button
-                type="button"
-                onClick={() => setBannerOpen(false)}
-                aria-label="게임잼 배너 닫기"
-                className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded text-white/45 transition-colors hover:bg-white/[0.08] hover:text-white"
-              >
-                ✕
-              </button>
-            </div>
-          </div>
-        ) : null}
-
         <div className="mx-auto flex h-16 max-w-[1320px] items-center justify-between px-5 md:px-10">
           <a
             href="#top"
@@ -203,17 +171,6 @@ function App() {
                   </a>
                 </li>
               ))}
-              <li className="pt-2">
-                <a
-                  href={GAME_JAM_FORM_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  onClick={() => setMenuOpen(false)}
-                  className="inline-flex items-center gap-2 font-mono-tech text-[12px] text-[#ccff00]"
-                >
-                  ● 2026 동계 게임잼 참가 신청 (12.03–12.12) ↗
-                </a>
-              </li>
             </ul>
           </div>
         ) : null}
@@ -250,26 +207,6 @@ function App() {
           <div className="relative z-10 mx-auto mt-6 w-full max-w-[1320px] px-5 sm:mt-4 md:-mt-16 md:px-10">
             <div className="grid items-end gap-8 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,0.75fr)]">
               <div className="animate-hero-1">
-                <a
-                  href={GAME_JAM_FORM_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="group mb-5 inline-flex items-center gap-2.5 border-l-2 border-[#ccff00] bg-[#ccff00]/[0.08] px-3.5 py-1.5 backdrop-blur-md transition-colors hover:bg-[#ccff00]/[0.15]"
-                >
-                  <span className="font-mono-tech text-[11px] font-semibold text-[#ccff00]">
-                    GAME JAM ’26 · RECRUITING
-                  </span>
-                  <span className="text-[12px] text-white/90">
-                    12.18–19 미래관 자율주행스튜디오
-                  </span>
-                  <span
-                    aria-hidden="true"
-                    className="text-xs text-[#ccff00] transition-transform group-hover:translate-x-0.5"
-                  >
-                    ↗
-                  </span>
-                </a>
-
                 <h1 className="font-display text-[clamp(38px,5.6vw,78px)] font-bold leading-[1.03] tracking-[-0.035em] text-white">
                   PLAY. CREATE.
                   <br />
@@ -287,17 +224,8 @@ function App() {
 
                 <div className="animate-hero-3 flex flex-wrap items-center gap-3">
                   <a
-                    href={GAME_JAM_FORM_URL}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex h-11 items-center gap-2 rounded-full bg-[#ccff00] px-6 text-[14px] font-bold text-[#06070a] transition-all duration-200 hover:-translate-y-0.5 hover:bg-white"
-                  >
-                    게임잼 참가 신청
-                    <span aria-hidden="true">↗</span>
-                  </a>
-                  <a
                     href="#activity"
-                    className="inline-flex h-11 items-center gap-2 rounded-full border border-white/[0.18] bg-white/[0.03] px-6 text-[14px] font-medium text-white transition-all duration-200 hover:-translate-y-0.5 hover:border-white/40 hover:bg-white/[0.08]"
+                    className="inline-flex h-11 items-center gap-2 rounded-full bg-white px-6 text-[14px] font-semibold text-[#06070a] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#38d6f5]"
                   >
                     활동 일정 보기
                     <span aria-hidden="true">↓</span>
