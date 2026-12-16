@@ -62,6 +62,23 @@ li {
 }
 
 /* Hero banner cinematic melt into obsidian ground */
+.hero-backdrop-mask {
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    #000 0%,
+    #000 50%,
+    rgb(0 0 0 / 0.65) 74%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to bottom,
+    #000 0%,
+    #000 50%,
+    rgb(0 0 0 / 0.65) 74%,
+    transparent 100%
+  );
+}
+
 .hero-banner-mask {
   -webkit-mask-image: linear-gradient(
     to bottom,
@@ -79,6 +96,46 @@ li {
     rgb(0 0 0 / 0.28) 90%,
     transparent 100%
   );
+}
+
+/* Soft horizontal feathering on ultrawide viewports (>1600px) into the blurred ambient backdrop */
+@media (min-width: 1601px) {
+  .hero-banner-mask {
+    -webkit-mask-image:
+      linear-gradient(
+        to bottom,
+        #000 0%,
+        #000 58%,
+        rgb(0 0 0 / 0.82) 74%,
+        rgb(0 0 0 / 0.28) 90%,
+        transparent 100%
+      ),
+      linear-gradient(
+        to right,
+        transparent 0%,
+        #000 7%,
+        #000 96.5%,
+        transparent 100%
+      );
+    -webkit-mask-composite: source-in;
+    mask-image:
+      linear-gradient(
+        to bottom,
+        #000 0%,
+        #000 58%,
+        rgb(0 0 0 / 0.82) 74%,
+        rgb(0 0 0 / 0.28) 90%,
+        transparent 100%
+      ),
+      linear-gradient(
+        to right,
+        transparent 0%,
+        #000 7%,
+        #000 96.5%,
+        transparent 100%
+      );
+    mask-composite: intersect;
+  }
 }
 
 /* Hero load entrance (once, smooth ease-out) */

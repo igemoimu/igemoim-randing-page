@@ -221,15 +221,30 @@ function App() {
 
       <main id="top">
         <section className="relative flex flex-col justify-between overflow-hidden pb-14 md:min-h-[calc(100svh-4rem)] md:pb-20">
-          <div className="animate-hero-media relative mx-auto w-full max-w-[1600px]">
-            <img
-              src="/banner.jpg?v=3"
-              alt="이게모임 마스코트와 하늘 도시가 담긴 동아리 키 아트 배너"
-              width={1280}
-              height={427}
-              fetchPriority="high"
-              className="hero-banner-mask block h-auto w-full"
-            />
+          <div className="relative w-full overflow-hidden">
+            {/* Full-bleed blurred ambient backdrop for wide screens (>1600px) */}
+            <div
+              className="hero-backdrop-mask pointer-events-none absolute inset-0 overflow-hidden"
+              aria-hidden="true"
+            >
+              <img
+                src="/banner.jpg?v=3"
+                alt=""
+                className="h-full w-full scale-125 object-cover opacity-40 blur-[56px] saturate-125"
+              />
+              <div className="absolute inset-0 bg-gradient-to-r from-[#06070a] via-transparent to-[#06070a] opacity-75" />
+            </div>
+
+            <div className="animate-hero-media relative mx-auto w-full max-w-[1600px]">
+              <img
+                src="/banner.jpg?v=3"
+                alt="이게모임 마스코트와 하늘 도시가 담긴 동아리 키 아트 배너"
+                width={1280}
+                height={427}
+                fetchPriority="high"
+                className="hero-banner-mask block h-auto w-full"
+              />
+            </div>
           </div>
 
           <div className="relative z-10 mx-auto mt-6 w-full max-w-[1320px] px-5 sm:mt-4 md:-mt-16 md:px-10">
