@@ -223,10 +223,10 @@ function App() {
         <section className="relative flex flex-col justify-between overflow-hidden pb-14 md:min-h-[calc(100svh-4rem)] md:pb-20">
           <div className="animate-hero-media relative mx-auto w-full max-w-[1600px]">
             <img
-              src="/banner.jpg?v=2"
+              src="/banner.jpg?v=3"
               alt="이게모임 마스코트와 하늘 도시가 담긴 동아리 키 아트 배너"
-              width={1024}
-              height={341}
+              width={1280}
+              height={427}
               fetchPriority="high"
               className="hero-banner-mask block h-auto w-full"
             />
