@@ -336,7 +336,27 @@ li {
   animation: ig-slide-out-b 170ms var(--ease-ui) both;
 }
 
+/* Poster rotator */
+@keyframes ig-progress {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+.poster-progress {
+  transform-origin: left;
+  animation: ig-progress var(--poster-interval, 6s) linear both;
+}
+.poster-meta-in {
+  animation: ig-slide-in-f 420ms var(--ease-out) both;
+}
+
 @media (prefers-reduced-motion: reduce) {
+  .poster-progress {
+    animation: none;
+    transform: scaleX(0);
+  }
+  .poster-meta-in {
+    animation: none;
+  }
   .animate-hero-media,
   .animate-hero-1,
   .animate-hero-2,

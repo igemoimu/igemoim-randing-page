@@ -33,24 +33,12 @@ const editions = {
     tag: 'GAME JAM ’26 · 12.18–19',
     tabLabel: 'GAME JAM',
     label: '2026 동계 게임잼',
-    date: '2026. 12. 18.(금) 18:00 – 12. 19.(토) 15:00',
+    date: '2026. 12. 18.(금) – 19.(토) · 무박 2일',
     place: '미래관 자율주행스튜디오 · 신청 마감',
     poster: '/gamejam-poster-2026.webp',
     width: 1080,
     height: 1527,
     alt: '이게모임 2026 동계 게임잼 포스터, 12월 18일부터 19일, 국민대학교 미래관 자율주행스튜디오',
-    accent: 'volt' as const,
-  },
-  timeline: {
-    tag: 'GAME JAM ’26 · TIMELINE',
-    tabLabel: 'TIMELINE',
-    label: '2026 동계 게임잼 타임라인',
-    date: '2026. 12. 18.(금) 18:00 – 12. 19.(토) 15:00',
-    place: '미래관 자율주행스튜디오',
-    poster: '/gamejam-timeline-2026.webp',
-    width: 2160,
-    height: 2560,
-    alt: '이게모임 2026 동계 게임잼 타임라인. 12월 18일 금요일 18:00 체크인, 18:30 오프닝, 18:40 주제 공개, 19:00 기획자 스피치, 19:30 현장 팀 구성, 20:00 개발. 12월 19일 토요일 09:00 조식, 09:30 개발, 11:00 제출(12:00 마감), 12:00 발표, 14:00 중식 및 심사 집계, 14:30 시상 및 폐회',
     accent: 'volt' as const,
   },
   vol2: {
@@ -84,16 +72,14 @@ type EditionKey = keyof typeof editions
 type ActivitySectionProps = {
   onOpenConference: (view: ConferenceView) => void
   onOpenReview: () => void
+  onOpenGameJam: () => void
 }
 
 export function ActivitySection({
   onOpenConference,
   onOpenReview,
+  onOpenGameJam,
 }: ActivitySectionProps) {
-  const [selectedEdition, setSelectedEdition] = useState<EditionKey>('gamejam')
-  const active = editions[selectedEdition]
-  const isVolt = active.accent === 'volt'
-
   return (
     <section
       id="activity"
@@ -122,181 +108,180 @@ export function ActivitySection({
           <ul className="divide-y divide-white/[0.08] border-y border-white/[0.08]">
             {activities.map((item) => (
               <li key={item.id} id={item.id}>
-                {item.id === 'activity-gamejam' ? (
-                  <button
-                    type="button"
-                    onClick={() => setSelectedEdition('gamejam')}
-                    className="group flex w-full flex-col gap-4 py-8 text-left transition-colors duration-200 hover:bg-white/[0.025] md:px-4"
-                  >
-                    <div className="flex flex-wrap items-center justify-between gap-3">
-                      <div className="flex items-baseline gap-4">
-                        <span className="font-mono-tech text-[11px] text-[#38d6f5]">
-                          {item.code}
-                        </span>
-                        <span className="font-display text-[clamp(24px,2.4vw,34px)] font-semibold tracking-[-0.025em] text-white transition-colors group-hover:text-[#38d6f5]">
-                          {item.title}
-                        </span>
-                      </div>
-                      <span className="font-mono-tech text-[11px] tracking-[0.06em] text-[#8b95a7]">
-                        {item.when}
-                      </span>
-                    </div>
-                    <div className="pl-0 md:pl-9">
-                      <p className="text-[14px] font-medium text-white/85">
-                        {item.subtitle}
-                      </p>
-                      <p className="mt-1.5 max-w-lg text-[15px] leading-7 text-[#8b95a7]">
-                        {item.desc}
-                      </p>
-                    </div>
-                  </button>
-                ) : (
-                  <button
-                    type="button"
-                    onClick={() =>
-                      item.id === 'activity-review'
+                <button
+                  type="button"
+                  onClick={() =>
+                    item.id === 'activity-gamejam'
+                      ? onOpenGameJam()
+                      : item.id === 'activity-review'
                         ? onOpenReview()
                         : onOpenConference('overview')
-                    }
-                    className="group flex w-full flex-col gap-4 py-8 text-left transition-colors duration-200 hover:bg-white/[0.025] md:px-4"
-                  >
-                    <div className="flex flex-wrap items-center justify-between gap-3">
-                      <div className="flex items-baseline gap-4">
-                        <span className="font-mono-tech text-[11px] text-[#38d6f5]">
-                          {item.code}
-                        </span>
-                        <span className="font-display text-[clamp(24px,2.4vw,34px)] font-semibold tracking-[-0.025em] text-white transition-colors group-hover:text-[#38d6f5]">
-                          {item.title}
-                        </span>
-                      </div>
-                      <span className="inline-flex items-center gap-2 border-b border-[#38d6f5]/45 pb-1 font-mono-tech text-[11px] tracking-[0.06em] text-[#38d6f5] transition-colors group-hover:border-white group-hover:text-white">
-                        {item.when}
-                        <span
-                          aria-hidden="true"
-                          className="transition-transform duration-200 group-hover:translate-x-0.5"
-                        >
-                          ↗
-                        </span>
+                  }
+                  className="group flex w-full flex-col gap-4 py-8 text-left transition-colors duration-200 hover:bg-white/[0.025] md:px-4"
+                >
+                  <div className="flex flex-wrap items-center justify-between gap-3">
+                    <div className="flex items-baseline gap-4">
+                      <span className="font-mono-tech text-[11px] text-[#38d6f5]">
+                        {item.code}
+                      </span>
+                      <span className="font-display text-[clamp(24px,2.4vw,34px)] font-semibold tracking-[-0.025em] text-white transition-colors group-hover:text-[#38d6f5]">
+                        {item.title}
                       </span>
                     </div>
-                    <div className="pl-0 md:pl-9">
-                      <p className="text-[14px] font-medium text-white/85">
-                        {item.subtitle}
-                      </p>
-                      <p className="mt-1.5 max-w-lg text-[15px] leading-7 text-[#8b95a7]">
-                        {item.desc}
-                      </p>
-                    </div>
-                  </button>
-                )}
+                    <span className="inline-flex items-center gap-2 border-b border-[#38d6f5]/45 pb-1 font-mono-tech text-[11px] tracking-[0.06em] text-[#38d6f5] transition-colors group-hover:border-white group-hover:text-white">
+                      {item.when}
+                      <span
+                        aria-hidden="true"
+                        className="transition-transform duration-200 group-hover:translate-x-0.5"
+                      >
+                        ↗
+                      </span>
+                    </span>
+                  </div>
+                  <div className="pl-0 md:pl-9">
+                    <p className="text-[14px] font-medium text-white/85">
+                      {item.subtitle}
+                    </p>
+                    <p className="mt-1.5 max-w-lg text-[15px] leading-7 text-[#8b95a7]">
+                      {item.desc}
+                    </p>
+                  </div>
+                </button>
               </li>
             ))}
           </ul>
 
-          <div id="activity-poster" className="flex flex-col gap-4">
-            <div className="flex flex-wrap items-center justify-between gap-3">
-              <span
-                className={`font-mono-tech text-[11px] tracking-[0.14em] ${
-                  isVolt ? 'text-[#ccff00]' : 'text-[#38d6f5]'
-                }`}
-              >
-                {active.tag}
-              </span>
-              <div
-                className="inline-flex rounded-full border border-white/[0.1] bg-white/[0.03] p-1"
-                role="tablist"
-                aria-label="행사 포스터 선택"
-              >
-                {(['gamejam', 'timeline', 'vol2', 'vol1'] as const).map((key) => {
-                  const isCurrent = selectedEdition === key
-                  const isJamTab = key === 'gamejam' || key === 'timeline'
-                  return (
-                    <button
-                      key={key}
-                      type="button"
-                      role="tab"
-                      aria-selected={isCurrent}
-                      onClick={() => setSelectedEdition(key)}
-                      className={`rounded-full px-3 py-1 font-mono-tech text-[11px] transition-colors ${
-                        isCurrent
-                          ? isJamTab
-                            ? 'bg-[#ccff00] font-semibold text-[#06070a]'
-                            : 'bg-white text-[#06070a]'
-                          : 'text-[#8b95a7] hover:text-white'
-                      }`}
-                    >
-                      {editions[key].tabLabel}
-                    </button>
-                  )
-                })}
-              </div>
-            </div>
-
-            {selectedEdition === 'gamejam' ? (
-              <div className="relative mx-auto w-full max-w-[360px] overflow-hidden rounded-2xl border border-white/[0.12] bg-[#0b0c0e] lg:mx-0 lg:ml-auto">
-                <img
-                  src={active.poster}
-                  alt={active.alt}
-                  width={active.width}
-                  height={active.height}
-                  loading="lazy"
-                  className="block h-auto w-full"
-                />
-              </div>
-            ) : selectedEdition === 'timeline' ? (
-              <a
-                href={active.poster}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="타임라인 크게 보기"
-                className="relative mx-auto block w-full max-w-[440px] overflow-hidden rounded-2xl border border-white/[0.12] bg-[#0b0c0e] transition-colors hover:border-[#ccff00]/50 lg:mx-0 lg:ml-auto"
-              >
-                <img
-                  src={active.poster}
-                  alt={active.alt}
-                  width={active.width}
-                  height={active.height}
-                  loading="lazy"
-                  className="block h-auto w-full"
-                />
-              </a>
-            ) : (
-              <button
-                type="button"
-                onClick={() =>
-                  onOpenConference(selectedEdition === 'vol1' ? 'vol1' : 'vol2')
-                }
-                aria-label={`${active.label} 상세 보기`}
-                className="group relative mx-auto w-full max-w-[360px] overflow-hidden rounded-2xl border border-white/[0.12] bg-[#090c14] text-left transition-all duration-300 hover:-translate-y-1 hover:border-[#38d6f5]/50 hover:shadow-[0_24px_60px_-20px_rgb(56_214_245/0.25)] lg:mx-0 lg:ml-auto"
-              >
-                <div className="overflow-hidden">
-                  <img
-                    src={active.poster}
-                    alt={active.alt}
-                    width={active.width}
-                    height={active.height}
-                    loading="lazy"
-                    className="block h-auto w-full transition-transform duration-500 ease-out group-hover:scale-[1.025]"
-                  />
-                </div>
-                <div className="flex items-center justify-between gap-4 border-t border-white/[0.08] bg-[#0b0e16] px-5 py-4">
-                  <div className="min-w-0">
-                    <p className="font-mono-tech text-[11px] text-[#38d6f5]">
-                      {active.date}
-                    </p>
-                    <p className="mt-0.5 truncate text-[14px] text-white/85">
-                      {active.place}
-                    </p>
-                  </div>
-                  <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-white/[0.14] text-sm text-white transition-all group-hover:border-[#38d6f5] group-hover:bg-[#38d6f5] group-hover:text-[#06070a]">
-                    ↗
-                  </span>
-                </div>
-              </button>
-            )}
-          </div>
+          <PosterRotator
+            onOpen={(key) =>
+              key === 'gamejam' ? onOpenGameJam() : onOpenConference(key)
+            }
+          />
         </div>
       </div>
     </section>
+  )
+}
+
+const ORDER = ['gamejam', 'vol2', 'vol1'] as const
+const INTERVAL_MS = 6000
+
+function PosterRotator({ onOpen }: { onOpen: (key: EditionKey) => void }) {
+  const [index, setIndex] = useState(0)
+  const [paused, setPaused] = useState(false)
+  const key = ORDER[index]
+  const active = editions[key]
+  const isVolt = active.accent === 'volt'
+  const accentText = isVolt ? 'text-[#ccff00]' : 'text-[#38d6f5]'
+
+  const next = () => setIndex((i) => (i + 1) % ORDER.length)
+
+  return (
+    <div
+      id="activity-poster"
+      className="flex flex-col gap-4"
+      onMouseEnter={() => setPaused(true)}
+      onMouseLeave={() => setPaused(false)}
+      onFocus={() => setPaused(true)}
+      onBlur={() => setPaused(false)}
+    >
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <span
+          key={key}
+          className={`poster-meta-in font-mono-tech text-[11px] tracking-[0.14em] ${accentText}`}
+        >
+          {active.tag}
+        </span>
+        <div
+          className="inline-flex rounded-full border border-white/[0.1] bg-white/[0.03] p-1"
+          role="tablist"
+          aria-label="행사 포스터 선택"
+        >
+          {ORDER.map((k, i) => {
+            const isCurrent = i === index
+            return (
+              <button
+                key={k}
+                type="button"
+                role="tab"
+                aria-selected={isCurrent}
+                onClick={() => setIndex(i)}
+                className={`rounded-full px-3 py-1 font-mono-tech text-[11px] transition-colors duration-300 ${
+                  isCurrent
+                    ? k === 'gamejam'
+                      ? 'bg-[#ccff00] font-semibold text-[#06070a]'
+                      : 'bg-white text-[#06070a]'
+                    : 'text-[#8b95a7] hover:text-white'
+                }`}
+              >
+                {editions[k].tabLabel}
+              </button>
+            )
+          })}
+        </div>
+      </div>
+
+      <button
+        type="button"
+        onClick={() => onOpen(key)}
+        aria-label={`${active.label} 상세 보기`}
+        className={`group relative mx-auto w-full max-w-[360px] overflow-hidden rounded-2xl border border-white/[0.12] bg-[#090c14] text-left transition-[border-color,box-shadow,translate] duration-300 hover:-translate-y-1 lg:mx-0 lg:ml-auto ${
+          isVolt
+            ? 'hover:border-[#ccff00]/50 hover:shadow-[0_24px_60px_-20px_rgb(204_255_0/0.22)]'
+            : 'hover:border-[#38d6f5]/50 hover:shadow-[0_24px_60px_-20px_rgb(56_214_245/0.25)]'
+        }`}
+      >
+        <div className="grid overflow-hidden [&>img]:col-start-1 [&>img]:row-start-1">
+          {ORDER.map((k, i) => {
+            const e = editions[k]
+            const shown = i === index
+            return (
+              <img
+                key={k}
+                src={e.poster}
+                alt={shown ? e.alt : ''}
+                aria-hidden={!shown}
+                width={e.width}
+                height={e.height}
+                loading={i === 0 ? 'eager' : 'lazy'}
+                className={`block aspect-[1080/1527] h-auto w-full object-cover transition-[opacity,transform,filter] duration-[900ms] ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none ${
+                  shown
+                    ? 'scale-100 opacity-100 blur-0 group-hover:scale-[1.025]'
+                    : 'pointer-events-none scale-[1.06] opacity-0 blur-[6px]'
+                }`}
+              />
+            )
+          })}
+        </div>
+        <div className="relative flex items-center justify-between gap-4 border-t border-white/[0.08] bg-[#0b0e16] px-5 py-4">
+          <div key={key} className="poster-meta-in min-w-0">
+            <p className={`font-mono-tech text-[11px] ${accentText}`}>
+              {active.date}
+            </p>
+            <p className="mt-0.5 truncate text-[14px] text-white/85">
+              {active.place}
+            </p>
+          </div>
+          <span
+            className={`inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-white/[0.14] text-sm text-white transition-all ${
+              isVolt
+                ? 'group-hover:border-[#ccff00] group-hover:bg-[#ccff00] group-hover:text-[#06070a]'
+                : 'group-hover:border-[#38d6f5] group-hover:bg-[#38d6f5] group-hover:text-[#06070a]'
+            }`}
+          >
+            ↗
+          </span>
+          <span
+            key={`p-${index}`}
+            aria-hidden="true"
+            onAnimationEnd={next}
+            style={{
+              ['--poster-interval' as string]: `${INTERVAL_MS}ms`,
+              animationPlayState: paused ? 'paused' : 'running',
+            }}
+            className={`poster-progress absolute inset-x-0 top-0 h-px ${isVolt ? 'bg-[#ccff00]' : 'bg-[#38d6f5]'}`}
+          />
+        </div>
+      </button>
+    </div>
   )
 }

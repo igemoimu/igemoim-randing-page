@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { ActivitySection } from './ActivitySection'
 import { ConferenceModal, type ConferenceView } from './ConferenceModal'
+import { GameJamModal } from './GameJamModal'
 import { GamesSection } from './GamesSection'
 import { ReviewModal } from './ReviewModal'
 
@@ -53,17 +54,18 @@ function App() {
     null,
   )
   const [reviewOpen, setReviewOpen] = useState(false)
+  const [gameJamOpen, setGameJamOpen] = useState(false)
   const [menuOpen, setMenuOpen] = useState(false)
   const [copied, setCopied] = useState(false)
 
   useEffect(() => {
-    if (!conferenceView && !reviewOpen && !menuOpen) return
+    if (!conferenceView && !reviewOpen && !gameJamOpen && !menuOpen) return
     const prev = document.body.style.overflow
     document.body.style.overflow = 'hidden'
     return () => {
       document.body.style.overflow = prev
     }
-  }, [conferenceView, reviewOpen, menuOpen])
+  }, [conferenceView, reviewOpen, gameJamOpen, menuOpen])
 
   const copyEmail = async () => {
     try {
@@ -307,6 +309,7 @@ function App() {
         <ActivitySection
           onOpenConference={setConferenceView}
           onOpenReview={() => setReviewOpen(true)}
+          onOpenGameJam={() => setGameJamOpen(true)}
         />
 
         <GamesSection />
@@ -458,6 +461,10 @@ function App() {
 
       {reviewOpen ? (
         <ReviewModal onClose={() => setReviewOpen(false)} />
+      ) : null}
+
+      {gameJamOpen ? (
+        <GameJamModal onClose={() => setGameJamOpen(false)} />
       ) : null}
     </div>
   )
