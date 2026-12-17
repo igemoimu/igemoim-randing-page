@@ -41,6 +41,18 @@ const editions = {
     alt: '이게모임 2026 동계 게임잼 포스터, 12월 18일부터 19일, 국민대학교 미래관 자율주행스튜디오',
     accent: 'volt' as const,
   },
+  timeline: {
+    tag: 'GAME JAM ’26 · TIMELINE',
+    tabLabel: 'TIMELINE',
+    label: '2026 동계 게임잼 타임라인',
+    date: '2026. 12. 18.(금) 18:00 – 12. 19.(토) 15:00',
+    place: '미래관 자율주행스튜디오',
+    poster: '/gamejam-timeline-2026.webp',
+    width: 2160,
+    height: 2560,
+    alt: '이게모임 2026 동계 게임잼 타임라인. 12월 18일 금요일 18:00 체크인, 18:30 오프닝, 18:40 주제 공개, 19:00 기획자 스피치, 19:30 현장 팀 구성, 20:00 개발. 12월 19일 토요일 09:00 조식, 09:30 개발, 11:00 제출(12:00 마감), 12:00 발표, 14:00 중식 및 심사 집계, 14:30 시상 및 폐회',
+    accent: 'volt' as const,
+  },
   vol2: {
     tag: 'VOL.02 · ARCHIVE',
     tabLabel: 'VOL.02',
@@ -195,9 +207,9 @@ export function ActivitySection({
                 role="tablist"
                 aria-label="행사 포스터 선택"
               >
-                {(['gamejam', 'vol2', 'vol1'] as const).map((key) => {
+                {(['gamejam', 'timeline', 'vol2', 'vol1'] as const).map((key) => {
                   const isCurrent = selectedEdition === key
-                  const isJamTab = key === 'gamejam'
+                  const isJamTab = key === 'gamejam' || key === 'timeline'
                   return (
                     <button
                       key={key}
@@ -231,6 +243,23 @@ export function ActivitySection({
                   className="block h-auto w-full"
                 />
               </div>
+            ) : selectedEdition === 'timeline' ? (
+              <a
+                href={active.poster}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="타임라인 크게 보기"
+                className="relative mx-auto block w-full max-w-[440px] overflow-hidden rounded-2xl border border-white/[0.12] bg-[#0b0c0e] transition-colors hover:border-[#ccff00]/50 lg:mx-0 lg:ml-auto"
+              >
+                <img
+                  src={active.poster}
+                  alt={active.alt}
+                  width={active.width}
+                  height={active.height}
+                  loading="lazy"
+                  className="block h-auto w-full"
+                />
+              </a>
             ) : (
               <button
                 type="button"
