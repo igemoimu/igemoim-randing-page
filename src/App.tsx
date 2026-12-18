@@ -54,9 +54,27 @@ function App() {
     null,
   )
   const [reviewOpen, setReviewOpen] = useState(false)
-  const [gameJamOpen, setGameJamOpen] = useState(false)
+  const [gameJamOpen, setGameJamOpen] = useState(
+    () => typeof window !== 'undefined' && window.location.hash === '#gamejam',
+  )
   const [menuOpen, setMenuOpen] = useState(false)
   const [copied, setCopied] = useState(false)
+
+  useEffect(() => {
+    const openFromHash = () => {
+      if (window.location.hash === '#gamejam') setGameJamOpen(true)
+    }
+    openFromHash()
+    window.addEventListener('hashchange', openFromHash)
+    return () => window.removeEventListener('hashchange', openFromHash)
+  }, [])
+
+  const closeGameJam = () => {
+    setGameJamOpen(false)
+    if (window.location.hash === '#gamejam') {
+      history.replaceState(null, '', window.location.pathname + window.location.search)
+    }
+  }
 
   useEffect(() => {
     if (!conferenceView && !reviewOpen && !gameJamOpen && !menuOpen) return
@@ -464,7 +482,7 @@ function App() {
       ) : null}
 
       {gameJamOpen ? (
-        <GameJamModal onClose={() => setGameJamOpen(false)} />
+        <GameJamModal onClose={closeGameJam} />
       ) : null}
     </div>
   )
