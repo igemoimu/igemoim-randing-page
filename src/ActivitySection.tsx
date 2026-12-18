@@ -32,13 +32,13 @@ const editions = {
   gamejam: {
     tag: 'GAME JAM ’26 · 12.18–19',
     tabLabel: 'GAME JAM',
-    label: '2026 동계 게임잼',
+    label: "이게모임 게임잼'26",
     date: '2026. 12. 18.(금) – 19.(토) · 무박 2일',
     place: '미래관 자율주행스튜디오 · 신청 마감',
     poster: '/gamejam-poster-2026.webp',
     width: 1080,
     height: 1527,
-    alt: '이게모임 2026 동계 게임잼 포스터, 12월 18일부터 19일, 국민대학교 미래관 자율주행스튜디오',
+    alt: "이게모임 게임잼'26 포스터, 12월 18일부터 19일, 국민대학교 미래관 자율주행스튜디오",
     accent: 'volt' as const,
   },
   vol2: {

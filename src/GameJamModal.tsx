@@ -140,7 +140,7 @@ export function GameJamModal({ onClose }: { onClose: () => void }) {
                   id={titleId}
                   className="font-display text-[34px] font-semibold leading-none tracking-[-0.03em] text-white md:text-[44px]"
                 >
-                  2026 동계 게임잼
+                  이게모임 게임잼'26
                 </h3>
                 <p className="mt-3 font-mono-tech text-[11px] text-[#8b95a7]">
                   2026. 12. 18.(금) 18:00 – 12. 19.(토) 15:00 · 국민대학교
@@ -153,7 +153,7 @@ export function GameJamModal({ onClose }: { onClose: () => void }) {
               </div>
               <img
                 src="/gamejam-poster-2026.webp"
-                alt="이게모임 2026 동계 게임잼 포스터"
+                alt="이게모임 게임잼'26 포스터"
                 width={1080}
                 height={1527}
                 className="hidden w-full rounded-xl border border-white/[0.1] md:block"
