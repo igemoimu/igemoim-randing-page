@@ -89,7 +89,7 @@ export function GamesSection() {
         <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
           <div>
             <p className="font-mono-tech text-[11px] tracking-[0.22em] text-[#38d6f5]">
-              03 / GAMES
+              02 / GAMES
             </p>
             <h2
               id="games-h"

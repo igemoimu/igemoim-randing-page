@@ -90,7 +90,7 @@ export function ActivitySection({
         <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
           <div>
             <p className="font-mono-tech text-[11px] tracking-[0.22em] text-[#38d6f5]">
-              02 / ACTIVITY
+              01 / ACTIVITY
             </p>
             <h2
               id="activity-h"

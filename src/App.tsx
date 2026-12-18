@@ -9,17 +9,9 @@ const CONTACT_EMAIL = 'igemoimu@gmail.com'
 const CONTACT_MAILTO = `mailto:${CONTACT_EMAIL}`
 
 const navItems = [
-  { href: '#about', label: 'ABOUT' },
   { href: '#activity', label: 'ACTIVITY' },
   { href: '#games', label: 'GAMES' },
   { href: '#crew', label: 'CREW' },
-] as const
-
-const clubSpecs = [
-  { label: 'AFFILIATION', value: '국민대학교 소프트웨어융합대학' },
-  { label: 'WEEKLY REVIEW', value: '매주 수요일' },
-  { label: 'MONTHLY MEETUP', value: '매달 마지막 수요일' },
-  { label: 'WINTER GAME JAM', value: '12.18–12.19' },
 ] as const
 
 const tracks = [
@@ -263,67 +255,6 @@ function App() {
           </div>
         </section>
 
-        <section
-          id="about"
-          className="relative border-t border-white/[0.08] py-24 md:py-32"
-          aria-labelledby="about-h"
-        >
-          <div className="mx-auto max-w-[1320px] px-5 md:px-10">
-            <p className="font-mono-tech text-[11px] tracking-[0.22em] text-[#38d6f5]">
-              01 / ABOUT
-            </p>
-            <h2
-              id="about-h"
-              className="font-display mt-4 max-w-4xl text-[clamp(28px,4.2vw,54px)] font-semibold leading-[1.15] tracking-[-0.03em] text-white"
-            >
-              이게모임
-            </h2>
-
-            <div className="mt-14 grid items-center gap-12 lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)] lg:gap-16">
-              <div className="relative flex items-center justify-center py-4">
-                <div
-                  className="mascot-glow pointer-events-none absolute inset-0"
-                  aria-hidden="true"
-                />
-                <img
-                  src="/logo-mark.webp"
-                  alt="헤드폰을 쓴 흰 토끼 마스코트와 이게모임 로고"
-                  width={960}
-                  height={540}
-                  loading="lazy"
-                  className="mascot-blend relative z-10 h-auto w-full max-w-[480px]"
-                />
-              </div>
-
-              <div>
-                <p className="max-w-xl text-[16px] leading-8 text-[#a4b0c2]">
-                  기획자, 프로그래머, 아티스트, 마케터가 한 팀으로 호흡을
-                  맞춥니다. 매주 작업 중인 빌드를 함께 플레이하며 피드백을
-                  나누고, 한 학기가 끝날 때 손에 잡히는 게임을 남깁니다.
-                </p>
-
-                <dl className="mt-10 grid grid-cols-1 border-t border-white/[0.08] sm:grid-cols-2">
-                  {clubSpecs.map((spec, idx) => (
-                    <div
-                      key={spec.label}
-                      className={`border-b border-white/[0.08] py-5 ${
-                        idx % 2 === 1 ? 'sm:border-l sm:pl-6' : 'sm:pr-6'
-                      }`}
-                    >
-                      <dt className="font-mono-tech text-[10px] tracking-[0.18em] text-[#38d6f5]">
-                        {spec.label}
-                      </dt>
-                      <dd className="mt-2 text-[16px] font-medium text-white">
-                        {spec.value}
-                      </dd>
-                    </div>
-                  ))}
-                </dl>
-              </div>
-            </div>
-          </div>
-        </section>
-
         <ActivitySection
           onOpenConference={setConferenceView}
           onOpenReview={() => setReviewOpen(true)}
@@ -341,7 +272,7 @@ function App() {
             <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
               <div>
                 <p className="font-mono-tech text-[11px] tracking-[0.22em] text-[#38d6f5]">
-                  04 / CREW
+                  03 / CREW
                 </p>
                 <h2
                   id="crew-h"
@@ -400,7 +331,7 @@ function App() {
         <div className="relative z-10 mx-auto max-w-[1320px] px-5 md:px-10">
           <div className="max-w-3xl">
             <p className="font-mono-tech text-[11px] tracking-[0.22em] text-[#38d6f5]">
-              05 / JOIN US
+              04 / JOIN US
             </p>
             <h2
               id="join-h"
