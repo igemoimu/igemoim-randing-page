@@ -80,8 +80,8 @@ const timeline: { day: string; date: string; slots: Slot[] }[] = [
 
 const facts = [
   { label: 'TEAM', value: '3인 8팀', sub: '팀당 3인' },
-  { label: 'DEADLINE', value: '12.19 12:00', sub: '실행 빌드 + 발표 자료' },
-  { label: 'JUDGE', value: '앙준규 대표', sub: 'JQK Labs' },
+  { label: 'TIME', value: '21시간', sub: '무박 2일' },
+  { label: 'JUDGE', value: '양준규 대표님', sub: 'JQK Labs' },
 ]
 
 export function GameJamModal({ onClose }: { onClose: () => void }) {
