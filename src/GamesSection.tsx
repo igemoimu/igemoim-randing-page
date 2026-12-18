@@ -86,21 +86,16 @@ export function GamesSection() {
       aria-labelledby="games-h"
     >
       <div className="mx-auto max-w-[1320px] px-5 md:px-10">
-        <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
-          <div>
-            <p className="font-mono-tech text-[11px] tracking-[0.22em] text-[#38d6f5]">
-              02 / GAMES
-            </p>
-            <h2
-              id="games-h"
-              className="font-display mt-3 text-[clamp(30px,4vw,52px)] font-semibold leading-[1.08] tracking-[-0.03em] text-white"
-            >
-              프로젝트
-            </h2>
-          </div>
-          <p className="max-w-md text-[15px] leading-7 text-[#8b95a7]">
-            아이디어에 머물지 않고, 완성된 빌드를 이곳에 하나씩 쌓아갑니다.
+        <div>
+          <p className="font-mono-tech text-[11px] tracking-[0.22em] text-[#38d6f5]">
+            02 / GAMES
           </p>
+          <h2
+            id="games-h"
+            className="font-display mt-3 text-[clamp(30px,4vw,52px)] font-semibold leading-[1.08] tracking-[-0.03em] text-white"
+          >
+            프로젝트
+          </h2>
         </div>
 
         <div className="mt-14 grid gap-6 md:grid-cols-3">

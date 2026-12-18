@@ -87,21 +87,16 @@ export function ActivitySection({
       aria-labelledby="activity-h"
     >
       <div className="mx-auto max-w-[1320px] px-5 md:px-10">
-        <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
-          <div>
-            <p className="font-mono-tech text-[11px] tracking-[0.22em] text-[#38d6f5]">
-              01 / ACTIVITY
-            </p>
-            <h2
-              id="activity-h"
-              className="font-display mt-3 text-[clamp(30px,4vw,52px)] font-semibold leading-[1.08] tracking-[-0.03em] text-white"
-            >
-              행사
-            </h2>
-          </div>
-          <p className="max-w-md text-[15px] leading-7 text-[#8b95a7]">
-            리뷰에서 다듬고, 밋업에서 공유하고, 게임잼에서 끝까지 완성합니다.
+        <div>
+          <p className="font-mono-tech text-[11px] tracking-[0.22em] text-[#38d6f5]">
+            01 / ACTIVITY
           </p>
+          <h2
+            id="activity-h"
+            className="font-display mt-3 text-[clamp(30px,4vw,52px)] font-semibold leading-[1.08] tracking-[-0.03em] text-white"
+          >
+            행사
+          </h2>
         </div>
 
         <div className="mt-14 grid items-start gap-12 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] lg:gap-16">
@@ -117,18 +112,40 @@ export function ActivitySection({
                         ? onOpenReview()
                         : onOpenConference('overview')
                   }
-                  className="group flex w-full flex-col gap-4 py-8 text-left transition-colors duration-200 hover:bg-white/[0.025] md:px-4"
+                  className={`group flex w-full flex-col gap-4 py-8 text-left transition-colors duration-200 md:px-4 ${
+                    item.id === 'activity-gamejam'
+                      ? 'hover:bg-[#ccff00]/[0.04]'
+                      : 'hover:bg-white/[0.025]'
+                  }`}
                 >
                   <div className="flex flex-wrap items-center justify-between gap-3">
                     <div className="flex items-baseline gap-4">
-                      <span className="font-mono-tech text-[11px] text-[#38d6f5]">
+                      <span
+                        className={`font-mono-tech text-[11px] ${
+                          item.id === 'activity-gamejam'
+                            ? 'text-[#ccff00]'
+                            : 'text-[#38d6f5]'
+                        }`}
+                      >
                         {item.code}
                       </span>
-                      <span className="font-display text-[clamp(24px,2.4vw,34px)] font-semibold tracking-[-0.025em] text-white transition-colors group-hover:text-[#38d6f5]">
+                      <span
+                        className={`font-display text-[clamp(24px,2.4vw,34px)] font-semibold tracking-[-0.025em] text-white transition-colors ${
+                          item.id === 'activity-gamejam'
+                            ? 'group-hover:text-[#ccff00]'
+                            : 'group-hover:text-[#38d6f5]'
+                        }`}
+                      >
                         {item.title}
                       </span>
                     </div>
-                    <span className="inline-flex items-center gap-2 border-b border-[#38d6f5]/45 pb-1 font-mono-tech text-[11px] tracking-[0.06em] text-[#38d6f5] transition-colors group-hover:border-white group-hover:text-white">
+                    <span
+                      className={`inline-flex items-center gap-2 border-b pb-1 font-mono-tech text-[11px] tracking-[0.06em] transition-colors group-hover:border-white group-hover:text-white ${
+                        item.id === 'activity-gamejam'
+                          ? 'border-[#ccff00]/45 text-[#ccff00]'
+                          : 'border-[#38d6f5]/45 text-[#38d6f5]'
+                      }`}
+                    >
                       {item.when}
                       <span
                         aria-hidden="true"

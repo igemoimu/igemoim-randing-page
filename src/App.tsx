@@ -269,22 +269,16 @@ function App() {
           aria-labelledby="crew-h"
         >
           <div className="mx-auto max-w-[1320px] px-5 md:px-10">
-            <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
-              <div>
-                <p className="font-mono-tech text-[11px] tracking-[0.22em] text-[#38d6f5]">
-                  03 / CREW
-                </p>
-                <h2
-                  id="crew-h"
-                  className="font-display mt-3 text-[clamp(30px,4vw,52px)] font-semibold leading-[1.08] tracking-[-0.03em] text-white"
-                >
-                  역할
-                </h2>
-              </div>
-              <p className="max-w-md text-[15px] leading-7 text-[#8b95a7]">
-                기획, 코드, 그림, 홍보 중 하나만 좋아해도 팀의 핵심 역할로 함께
-                할 수 있어요.
+            <div>
+              <p className="font-mono-tech text-[11px] tracking-[0.22em] text-[#38d6f5]">
+                03 / CREW
               </p>
+              <h2
+                id="crew-h"
+                className="font-display mt-3 text-[clamp(30px,4vw,52px)] font-semibold leading-[1.08] tracking-[-0.03em] text-white"
+              >
+                역할
+              </h2>
             </div>
 
             <div className="mt-14 grid border-t border-white/[0.08] sm:grid-cols-2 lg:grid-cols-4">
