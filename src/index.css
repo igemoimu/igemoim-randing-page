@@ -349,12 +349,35 @@ li {
   animation: ig-slide-in-f 420ms var(--ease-out) both;
 }
 
+@keyframes page-out-f {
+  to { opacity: 0; transform: translateX(-32px); }
+}
+@keyframes page-in-f {
+  from { opacity: 0; transform: translateX(40px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes page-out-b {
+  to { opacity: 0; transform: translateX(32px); }
+}
+@keyframes page-in-b {
+  from { opacity: 0; transform: translateX(-40px); }
+  to { opacity: 1; transform: none; }
+}
+.page-out-f { animation: page-out-f 280ms var(--ease-ui) both; }
+.page-in-f { animation: page-in-f 460ms var(--ease-out) both; }
+.page-out-b { animation: page-out-b 280ms var(--ease-ui) both; }
+.page-in-b { animation: page-in-b 460ms var(--ease-out) both; }
+
 @media (prefers-reduced-motion: reduce) {
   .poster-progress {
     animation: none;
     transform: scaleX(0);
   }
-  .poster-meta-in {
+  .poster-meta-in,
+  .page-out-f,
+  .page-in-f,
+  .page-out-b,
+  .page-in-b {
     animation: none;
   }
   .animate-hero-media,

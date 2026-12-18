@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useState, type AnimationEvent } from 'react'
 import { ActivitySection } from './ActivitySection'
 import { ConferenceModal, type ConferenceView } from './ConferenceModal'
 import { GameJamModal } from './GameJamModal'
@@ -74,6 +74,9 @@ function App() {
       ? 'history'
       : 'home',
   )
+  const [view, setView] = useState(page)
+  const [phase, setPhase] = useState<'idle' | 'out' | 'in'>('idle')
+  const [dir, setDir] = useState<'forward' | 'back'>('forward')
 
   useEffect(() => {
     const syncFromHash = () => {
@@ -87,7 +90,19 @@ function App() {
   }, [])
 
   useEffect(() => {
-    if (page === 'history') {
+    if (page === view || phase === 'out') return
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    if (reduce) {
+      setView(page)
+      return
+    }
+    setDir(page === 'history' ? 'forward' : 'back')
+    setPhase('out')
+  }, [page, view, phase])
+
+  useEffect(() => {
+    if (phase === 'out') return
+    if (view === 'history') {
       window.scrollTo(0, 0)
       return
     }
@@ -97,7 +112,13 @@ function App() {
       return
     }
     window.scrollTo(0, 0)
-  }, [page])
+  }, [view, phase])
+
+  const onPageAnimEnd = (event: AnimationEvent<HTMLDivElement>) => {
+    if (event.target !== event.currentTarget || phase !== 'out') return
+    setView(page)
+    setPhase('in')
+  }
 
   const closeGameJam = () => {
     setGameJamOpen(false)
@@ -230,7 +251,21 @@ function App() {
         ) : null}
       </header>
 
-      {page === 'history' ? (
+      <div
+        className={
+          phase === 'out'
+            ? dir === 'forward'
+              ? 'page-out-f'
+              : 'page-out-b'
+            : phase === 'in'
+              ? dir === 'forward'
+                ? 'page-in-f'
+                : 'page-in-b'
+              : undefined
+        }
+        onAnimationEnd={onPageAnimEnd}
+      >
+      {view === 'history' ? (
         <HistoryPage />
       ) : (
         <>
@@ -443,6 +478,7 @@ function App() {
       </footer>
         </>
       )}
+      </div>
 
       {conferenceView ? (
         <ConferenceModal
@@ -467,7 +503,7 @@ function HistoryPage() {
     <main className="mx-auto min-h-[calc(100svh-4rem)] max-w-[1320px] px-5 pt-16 pb-24 md:px-10 md:pt-24">
       <a
         href="#top"
-        className="inline-flex items-center font-mono-tech text-[11px] tracking-[0.14em] text-[#38d6f5] transition-colors hover:text-white"
+        className="inline-flex items-center font-display text-[22px] font-semibold tracking-[-0.02em] text-[#38d6f5] transition-colors hover:text-white"
       >
         ← 메인
       </a>
