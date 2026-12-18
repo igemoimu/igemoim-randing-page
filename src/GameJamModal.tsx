@@ -41,7 +41,7 @@ const timeline: { day: string; date: string; slots: Slot[] }[] = [
     day: 'DAY 02',
     date: '12.19 SAT',
     slots: [
-      { time: '02:00', title: '야식', note: '피자 제공' },
+      { time: '02:00', title: '야식(피자)', note: '제공' },
       {
         time: '09:00 – 09:30',
         title: '조식',
