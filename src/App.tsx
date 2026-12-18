@@ -12,6 +12,24 @@ const navItems = [
   { href: '#activity', label: 'ACTIVITY' },
   { href: '#games', label: 'GAMES' },
   { href: '#crew', label: 'CREW' },
+  { href: '#history', label: 'HISTORY' },
+] as const
+
+const terms = [
+  {
+    period: '2025 – 2026.09',
+    generation: '1기 – 2기',
+    name: '조현호',
+    year: '21학번',
+    current: false,
+  },
+  {
+    period: '2026.09 –',
+    generation: '2.5기',
+    name: '김한결',
+    year: '26학번',
+    current: true,
+  },
 ] as const
 
 const tracks = [
@@ -310,6 +328,54 @@ function App() {
             </div>
           </div>
         </section>
+
+        <section
+          id="history"
+          className="relative border-t border-white/[0.08] py-24 md:py-32"
+          aria-labelledby="history-h"
+        >
+          <div className="mx-auto max-w-[1320px] px-5 md:px-10">
+            <p className="font-mono-tech text-[11px] tracking-[0.22em] text-[#38d6f5]">
+              04 / HISTORY
+            </p>
+            <h2
+              id="history-h"
+              className="font-display mt-3 text-[clamp(30px,4vw,52px)] font-semibold leading-[1.08] tracking-[-0.03em] text-white"
+            >
+              연혁
+            </h2>
+
+            <ol className="mt-14 max-w-3xl divide-y divide-white/[0.08] border-y border-white/[0.08]">
+              {terms.map((term) => (
+                <li
+                  key={term.period}
+                  className="grid gap-2 py-7 sm:grid-cols-[220px_minmax(0,1fr)] sm:items-baseline sm:gap-10"
+                >
+                  <p className="font-mono-tech text-[13px] tracking-[0.04em] text-[#38d6f5]">
+                    {term.period}
+                  </p>
+                  <div>
+                    <p className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+                      <span className="font-display text-[22px] font-semibold tracking-[-0.03em] text-white">
+                        {term.generation}
+                      </span>
+                      {term.current ? (
+                        <span className="font-mono-tech text-[10px] tracking-[0.16em] text-[#38d6f5]">
+                          NOW
+                        </span>
+                      ) : null}
+                    </p>
+                    <p className="mt-1.5 text-[15px] text-[#8b95a7]">
+                      회장 {term.name}
+                      <span className="mx-2 text-white/25">·</span>
+                      {term.year}
+                    </p>
+                  </div>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </section>
       </main>
 
       <footer
@@ -325,7 +391,7 @@ function App() {
         <div className="relative z-10 mx-auto max-w-[1320px] px-5 md:px-10">
           <div className="max-w-3xl">
             <p className="font-mono-tech text-[11px] tracking-[0.22em] text-[#38d6f5]">
-              04 / JOIN US
+              05 / JOIN US
             </p>
             <h2
               id="join-h"
