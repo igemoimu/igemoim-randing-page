@@ -41,7 +41,7 @@ const timeline: { day: string; date: string; slots: Slot[] }[] = [
     day: 'DAY 02',
     date: '12.19 SAT',
     slots: [
-      { time: '02:00', title: '야식(피자)', note: '제공' },
+      { time: '02:00', title: '야식', note: '야식(피자) 제공' },
       {
         time: '09:00 – 09:30',
         title: '조식',
@@ -149,8 +149,9 @@ export function GameJamModal({ onClose }: { onClose: () => void }) {
                 </p>
                 <p className="mt-5 max-w-2xl text-[15px] leading-7 text-[#9aa5b8]">
                   같은 주제로 현장에서 팀을 꾸리고, 무박 2일 동안 직접 플레이할
-                  수 있는 게임을 완성합니다. "특이점"이라는 주제로
-                  개최되었습니다.
+                  수 있는 게임을 완성합니다.
+                  <br />
+                  "특이점"이라는 주제로 개최되었습니다.
                 </p>
               </div>
               <img
