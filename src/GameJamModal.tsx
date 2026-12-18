@@ -41,6 +41,7 @@ const timeline: { day: string; date: string; slots: Slot[] }[] = [
     day: 'DAY 02',
     date: '12.19 SAT',
     slots: [
+      { time: '02:00', title: '야식', note: '피자 제공' },
       {
         time: '09:00 – 09:30',
         title: '조식',
@@ -78,7 +79,7 @@ const timeline: { day: string; date: string; slots: Slot[] }[] = [
 ]
 
 const facts = [
-  { label: 'TEAM', value: '최대 3인', sub: '현장에서 구성' },
+  { label: 'TEAM', value: '3인 8팀', sub: '팀당 3인' },
   { label: 'DEADLINE', value: '12.19 12:00', sub: '실행 빌드 + 발표 자료' },
   { label: 'JUDGE', value: '앙준규 대표', sub: 'JQK Labs' },
 ]
@@ -148,7 +149,8 @@ export function GameJamModal({ onClose }: { onClose: () => void }) {
                 </p>
                 <p className="mt-5 max-w-2xl text-[15px] leading-7 text-[#9aa5b8]">
                   같은 주제로 현장에서 팀을 꾸리고, 무박 2일 동안 직접 플레이할
-                  수 있는 게임을 완성합니다. 주제는 첫날 오프닝에서 공개됩니다.
+                  수 있는 게임을 완성합니다. "특이점"이라는 주제로
+                  개최되었습니다.
                 </p>
               </div>
               <img
@@ -157,6 +159,23 @@ export function GameJamModal({ onClose }: { onClose: () => void }) {
                 width={1080}
                 height={1527}
                 className="hidden w-full rounded-xl border border-white/[0.1] md:block"
+              />
+            </div>
+
+            <div className="mt-8 grid gap-3 sm:grid-cols-2">
+              <img
+                src="/gamejam-2026-still-reveal.webp"
+                alt="주제 공개 때 참가자들이 스크린의 특이점을 보고 있는 모습"
+                width={1350}
+                height={1800}
+                className="aspect-[3/2] w-full rounded-xl border border-white/[0.1] object-cover"
+              />
+              <img
+                src="/gamejam-2026-still-work.webp"
+                alt="자율주행스튜디오에서 팀별로 게임을 만들고 있는 모습"
+                width={1800}
+                height={1350}
+                className="aspect-[3/2] w-full rounded-xl border border-white/[0.1] object-cover"
               />
             </div>
 
