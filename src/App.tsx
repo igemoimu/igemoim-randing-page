@@ -69,15 +69,35 @@ function App() {
   )
   const [menuOpen, setMenuOpen] = useState(false)
   const [copied, setCopied] = useState(false)
+  const [page, setPage] = useState<'home' | 'history'>(() =>
+    typeof window !== 'undefined' && window.location.hash === '#history'
+      ? 'history'
+      : 'home',
+  )
 
   useEffect(() => {
-    const openFromHash = () => {
-      if (window.location.hash === '#gamejam') setGameJamOpen(true)
+    const syncFromHash = () => {
+      const hash = window.location.hash
+      if (hash === '#gamejam') setGameJamOpen(true)
+      setPage(hash === '#history' ? 'history' : 'home')
     }
-    openFromHash()
-    window.addEventListener('hashchange', openFromHash)
-    return () => window.removeEventListener('hashchange', openFromHash)
+    syncFromHash()
+    window.addEventListener('hashchange', syncFromHash)
+    return () => window.removeEventListener('hashchange', syncFromHash)
   }, [])
+
+  useEffect(() => {
+    if (page === 'history') {
+      window.scrollTo(0, 0)
+      return
+    }
+    const hash = window.location.hash
+    if (hash && hash !== '#top' && hash !== '#gamejam' && hash !== '#history') {
+      document.querySelector(hash)?.scrollIntoView()
+      return
+    }
+    window.scrollTo(0, 0)
+  }, [page])
 
   const closeGameJam = () => {
     setGameJamOpen(false)
@@ -138,7 +158,11 @@ function App() {
               <a
                 key={item.href}
                 href={item.href}
-                className="nav-underline font-mono-tech text-[11px] tracking-[0.18em] text-white/70 transition-colors hover:text-white"
+                className={`nav-underline font-mono-tech text-[11px] tracking-[0.18em] transition-colors hover:text-white ${
+                  page === 'history' && item.href === '#history'
+                    ? 'text-white'
+                    : 'text-white/70'
+                }`}
               >
                 {item.label}
               </a>
@@ -150,7 +174,7 @@ function App() {
               href={CONTACT_MAILTO}
               className="inline-flex h-9 items-center gap-1.5 rounded-full bg-white px-4 text-[13px] font-semibold text-[#06070a] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#38d6f5]"
             >
-              모집 문의
+              문의
               <span aria-hidden="true">↗</span>
             </a>
 
@@ -206,6 +230,10 @@ function App() {
         ) : null}
       </header>
 
+      {page === 'history' ? (
+        <HistoryPage />
+      ) : (
+        <>
       <main id="top">
         <section className="relative flex flex-col justify-between overflow-hidden pb-14 md:min-h-[calc(100svh-4rem)] md:pb-20">
           <div className="relative w-full overflow-hidden">
@@ -329,53 +357,6 @@ function App() {
           </div>
         </section>
 
-        <section
-          id="history"
-          className="relative border-t border-white/[0.08] py-24 md:py-32"
-          aria-labelledby="history-h"
-        >
-          <div className="mx-auto max-w-[1320px] px-5 md:px-10">
-            <p className="font-mono-tech text-[11px] tracking-[0.22em] text-[#38d6f5]">
-              04 / HISTORY
-            </p>
-            <h2
-              id="history-h"
-              className="font-display mt-3 text-[clamp(30px,4vw,52px)] font-semibold leading-[1.08] tracking-[-0.03em] text-white"
-            >
-              연혁
-            </h2>
-
-            <ol className="mt-14 max-w-3xl divide-y divide-white/[0.08] border-y border-white/[0.08]">
-              {terms.map((term) => (
-                <li
-                  key={term.period}
-                  className="grid gap-2 py-7 sm:grid-cols-[220px_minmax(0,1fr)] sm:items-baseline sm:gap-10"
-                >
-                  <p className="font-mono-tech text-[13px] tracking-[0.04em] text-[#38d6f5]">
-                    {term.period}
-                  </p>
-                  <div>
-                    <p className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-                      <span className="font-display text-[22px] font-semibold tracking-[-0.03em] text-white">
-                        {term.generation}
-                      </span>
-                      {term.current ? (
-                        <span className="font-mono-tech text-[10px] tracking-[0.16em] text-[#38d6f5]">
-                          NOW
-                        </span>
-                      ) : null}
-                    </p>
-                    <p className="mt-1.5 text-[15px] text-[#8b95a7]">
-                      회장 {term.name}
-                      <span className="mx-2 text-white/25">·</span>
-                      {term.year}
-                    </p>
-                  </div>
-                </li>
-              ))}
-            </ol>
-          </div>
-        </section>
       </main>
 
       <footer
@@ -391,7 +372,7 @@ function App() {
         <div className="relative z-10 mx-auto max-w-[1320px] px-5 md:px-10">
           <div className="max-w-3xl">
             <p className="font-mono-tech text-[11px] tracking-[0.22em] text-[#38d6f5]">
-              05 / JOIN US
+              04 / JOIN US
             </p>
             <h2
               id="join-h"
@@ -460,6 +441,8 @@ function App() {
           </div>
         </div>
       </footer>
+        </>
+      )}
 
       {conferenceView ? (
         <ConferenceModal
@@ -476,6 +459,54 @@ function App() {
         <GameJamModal onClose={closeGameJam} />
       ) : null}
     </div>
+  )
+}
+
+function HistoryPage() {
+  return (
+    <main className="mx-auto min-h-[calc(100svh-4rem)] max-w-[1320px] px-5 pt-16 pb-24 md:px-10 md:pt-24">
+      <a
+        href="#top"
+        className="inline-flex items-center font-mono-tech text-[11px] tracking-[0.14em] text-[#38d6f5] transition-colors hover:text-white"
+      >
+        ← 메인
+      </a>
+      <p className="font-mono-tech mt-10 text-[11px] tracking-[0.22em] text-[#38d6f5]">
+        HISTORY
+      </p>
+      <h1 className="font-display mt-3 text-[clamp(36px,5vw,64px)] font-semibold leading-[1.05] tracking-[-0.03em] text-white">
+        연혁
+      </h1>
+      <ol className="mt-14 max-w-3xl divide-y divide-white/[0.08] border-y border-white/[0.08]">
+        {terms.map((term) => (
+          <li
+            key={term.period}
+            className="grid gap-2 py-7 sm:grid-cols-[220px_minmax(0,1fr)] sm:items-baseline sm:gap-10"
+          >
+            <p className="font-mono-tech text-[13px] tracking-[0.04em] text-[#38d6f5]">
+              {term.period}
+            </p>
+            <div>
+              <p className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+                <span className="font-display text-[22px] font-semibold tracking-[-0.03em] text-white">
+                  {term.generation}
+                </span>
+                {term.current ? (
+                  <span className="font-mono-tech text-[10px] tracking-[0.16em] text-[#38d6f5]">
+                    NOW
+                  </span>
+                ) : null}
+              </p>
+              <p className="mt-1.5 text-[15px] text-[#8b95a7]">
+                회장 {term.name}
+                <span className="mx-2 text-white/25">·</span>
+                {term.year}
+              </p>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </main>
   )
 }
 
