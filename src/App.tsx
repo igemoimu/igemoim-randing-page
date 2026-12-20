@@ -2,7 +2,7 @@ import { useEffect, useState, type AnimationEvent } from 'react'
 import { ActivitySection } from './ActivitySection'
 import { ConferenceModal, type ConferenceView } from './ConferenceModal'
 import { GameJamModal } from './GameJamModal'
-import { GamesSection } from './GamesSection'
+import { GamesSection, type FeaturedId } from './GamesSection'
 import { ReviewModal } from './ReviewModal'
 
 const CONTACT_EMAIL = 'igemoimu@gmail.com'
@@ -67,6 +67,7 @@ function App() {
   const [gameJamOpen, setGameJamOpen] = useState(
     () => typeof window !== 'undefined' && window.location.hash === '#gamejam',
   )
+  const [gameDetail, setGameDetail] = useState<FeaturedId | null>(null)
   const [menuOpen, setMenuOpen] = useState(false)
   const [copied, setCopied] = useState(false)
   const [page, setPage] = useState<'home' | 'history'>(() =>
@@ -128,13 +129,20 @@ function App() {
   }
 
   useEffect(() => {
-    if (!conferenceView && !reviewOpen && !gameJamOpen && !menuOpen) return
+    if (
+      !conferenceView &&
+      !reviewOpen &&
+      !gameJamOpen &&
+      !menuOpen &&
+      !gameDetail
+    )
+      return
     const prev = document.body.style.overflow
     document.body.style.overflow = 'hidden'
     return () => {
       document.body.style.overflow = prev
     }
-  }, [conferenceView, reviewOpen, gameJamOpen, menuOpen])
+  }, [conferenceView, reviewOpen, gameJamOpen, menuOpen, gameDetail])
 
   const copyEmail = async () => {
     try {
@@ -342,7 +350,7 @@ function App() {
           onOpenGameJam={() => setGameJamOpen(true)}
         />
 
-        <GamesSection />
+        <GamesSection detail={gameDetail} onDetailChange={setGameDetail} />
 
         <section
           id="crew"
@@ -492,7 +500,13 @@ function App() {
       ) : null}
 
       {gameJamOpen ? (
-        <GameJamModal onClose={closeGameJam} />
+        <GameJamModal
+          onClose={closeGameJam}
+          onOpenEndless={() => {
+            closeGameJam()
+            setGameDetail('endless')
+          }}
+        />
       ) : null}
     </div>
   )

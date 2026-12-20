@@ -52,7 +52,7 @@ const TRANSCEND_LIGHTS = {
 const ENDLESS = {
   code: '02',
   title: 'ENDLESS',
-  award: "이게모임 게임잼'26 1등",
+  award: "이게모임 게임잼'26 대상",
   tagline: '로딩이 끝나지 않는 동안, 남은 퍼센트 안으로 들어갑니다.',
   meta: '2026 · 로딩 바 미니게임 · PC',
   summary:
@@ -107,11 +107,15 @@ const upcomingGames = [
   },
 ] as const
 
-type FeaturedId = 'transcend' | 'endless'
+export type FeaturedId = 'transcend' | 'endless'
 
-export function GamesSection() {
-  const [detail, setDetail] = useState<FeaturedId | null>(null)
-
+export function GamesSection({
+  detail,
+  onDetailChange,
+}: {
+  detail: FeaturedId | null
+  onDetailChange: (id: FeaturedId | null) => void
+}) {
   useEffect(() => {
     if (!detail) return
     const prev = document.body.style.overflow
@@ -144,12 +148,12 @@ export function GamesSection() {
           <FeaturedCard
             game={TRANSCEND_LIGHTS}
             awardLabel="AI 해커톤 대상"
-            onOpen={() => setDetail('transcend')}
+            onOpen={() => onDetailChange('transcend')}
           />
           <FeaturedCard
             game={ENDLESS}
-            awardLabel="게임잼 1등"
-            onOpen={() => setDetail('endless')}
+            awardLabel="게임잼 대상"
+            onOpen={() => onDetailChange('endless')}
           />
 
           {upcomingGames.map((item) => (
@@ -208,7 +212,7 @@ export function GamesSection() {
           showcase="01 / GAME SHOWCASE"
           chapterLabel="3 CLASSES · GAMEPLAY"
           thirdLink={{ href: TRANSCEND_LIGHTS.releasesUrl, label: '다운로드' }}
-          onClose={() => setDetail(null)}
+          onClose={() => onDetailChange(null)}
         />
       ) : null}
       {detail === 'endless' ? (
@@ -216,7 +220,7 @@ export function GamesSection() {
           game={ENDLESS}
           showcase="02 / GAME SHOWCASE"
           chapterLabel="3 BEATS · GAMEPLAY"
-          onClose={() => setDetail(null)}
+          onClose={() => onDetailChange(null)}
         />
       ) : null}
     </section>

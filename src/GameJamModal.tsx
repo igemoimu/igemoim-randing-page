@@ -86,7 +86,7 @@ const facts = [
 
 const winners = [
   {
-    place: '1등',
+    place: '대상',
     title: 'ENDLESS',
     team: '이수연, 전희재, 배시현',
     summary:
@@ -95,61 +95,67 @@ const winners = [
     alt: 'ENDLESS 엔딩 화면',
     githubUrl: 'https://github.com/26IgemoimJAM/endless',
     youtubeUrl: 'https://youtu.be/xBQ9yzLiGoY?si=oJZTsln1vL9xbYYV',
+    opensProject: true,
   },
   {
-    place: '2등',
+    place: '최우수상',
     title: 'Fly me to the singularity',
     team: '정희섭, 문휘주, 이승주',
     summary:
       '무너진 특이점 에너지 수확 시설에서, 블랙홀로 뛰어들어 그 힘으로 솟아오르며 탈출하는 게임입니다.',
     image: '/games/fly-cover.webp',
-    alt: 'Fly me to the singularity 플레이 화면. 조각 합치기 안내',
+    alt: 'Fly me to the singularity 플레이 화면. 궤도 밖에서 중력건으로 발판을 당기는 장면',
     githubUrl: 'https://github.com/papa0601/gamejam',
+    videos: [{ label: '시연', src: '/games/videos/fly.mp4' }],
   },
 ] as const
 
 const submissions = [
   {
-    title: 'ENDLESS',
-    members: '이수연, 전희재, 배시현',
-    summary: '끝나지 않는 로딩 바 안으로 들어가 미니게임을 이어 갑니다.',
-    githubUrl: 'https://github.com/26IgemoimJAM/endless',
-    youtubeUrl: 'https://youtu.be/xBQ9yzLiGoY?si=oJZTsln1vL9xbYYV',
-  },
-  {
-    title: 'Fly me to the singularity',
-    members: '정희섭, 문휘주, 이승주',
-    summary: '점프, 펜로즈 과정, 중력건으로 블랙홀 시설을 빠져나갑니다.',
-    githubUrl: 'https://github.com/papa0601/gamejam',
-  },
-  {
     title: '나의하루',
     members: '김치우, 조현우, 최우찬',
     summary: '캠퍼스에서 하루를 보내는 동안, 제한 시간 안에 세 구간을 통과합니다.',
+    image: '/games/day-cover.webp',
+    alt: '나의하루 등교 스테이지 화면. 길음역 앞에서 버스를 기다리는 캐릭터',
     githubUrl: 'https://github.com/d00sa/GameJam',
+    videos: [
+      { label: '01 등교', src: '/games/videos/day-1.mp4' },
+      { label: '02 비상쟁취', src: '/games/videos/day-2.mp4' },
+      { label: '03 교수님 면담', src: '/games/videos/day-3.mp4' },
+    ],
   },
   {
     title: '인간실격',
-    members: '규찬, 권우석, 혜민',
+    members: '경규찬, 권우석, 혜민',
     summary: '사람을 받지 않는 시설의 비인간 개체 출입 심사를 통과하는 1인칭 게임입니다.',
+    image: '/games/human-cover.webp',
+    alt: '인간실격 메인 화면. I am Not Human 타이틀이 보이는 시설 입구',
     githubUrl: 'https://github.com/a1paka12/Gamejam',
+    videos: [{ label: '시연', src: '/games/videos/human.mp4' }],
   },
   {
     title: 'Wake up Aizathoth',
     members: '최승한, 송윤지, 안제하',
     summary: '네 개의 악기와 법칙으로, 퍼즐을 풀 때마다 음악이 하나씩 멈추는 2D 서사 퍼즐입니다.',
+    image: '/games/aizathoth-cover.webp',
+    alt: 'Wake up Aizathoth 메인 화면. START 메뉴가 있는 타이틀',
     githubUrl: 'https://github.com/studysnack/wake_up_aizathoth',
+    videos: [{ label: '트레일러', src: '/games/videos/aizathoth.mp4' }],
   },
   {
     title: 'NOA',
     members: '박지은, 고동현, 조인준',
     summary: '사라진 AI NOA의 진실을, 탐색과 증거 수집과 추리로 따라가는 2D 어드벤처입니다.',
+    image: '/games/noa-cover.webp',
+    alt: 'NOA 메인 화면. START와 QUIT 버튼이 있는 타이틀',
     githubUrl: 'https://github.com/donghyun2-git/Noah',
   },
   {
     title: '더블 싱귤러리티',
     members: '김도건, 성도윤, 송윤아',
-    summary: '팀 이중특이점의 출품작입니다. 브라우저에서 바로 플레이할 수 있습니다.',
+    summary: '관찰을 시작하며 이야기를 따라가는 팀 이중특이점의 출품작입니다. 브라우저에서 바로 플레이할 수 있습니다.',
+    image: '/games/singularity-cover.webp',
+    alt: '더블 싱귤래리티 메인 화면. 관찰 시작 메뉴가 있는 타이틀',
     githubUrl: 'https://github.com/AmenoRica/games/tree/main/docs/singularity',
     playUrl: 'https://games.ameno.cc/singularity',
   },
@@ -157,13 +163,77 @@ const submissions = [
     title: '회오리 털 복복',
     members: '조현호, 조은진, 최진서',
     summary: '고양이 털을 빗겨, 뒤틀린 장난감 가게를 아침 전에 되돌리는 비주얼 노벨입니다.',
+    image: '/games/whirl-cover.webp',
+    alt: '회오리 털 복복 메인 화면. 처음부터 메뉴와 고양이 캐릭터',
     githubUrl: 'https://github.com/chohyeonho/2026-jam',
   },
 ] as const
 
-export function GameJamModal({ onClose }: { onClose: () => void }) {
+const ghostBtn =
+  'inline-flex h-9 items-center gap-1.5 rounded-full border border-white/[0.18] bg-white/[0.05] px-3.5 text-[12px] font-medium text-white shadow-[inset_0_1px_0_rgb(255_255_255/0.08)] transition-colors hover:border-white/40 hover:bg-white/[0.12]'
+
+const solidBtn =
+  'inline-flex h-9 items-center gap-1.5 rounded-full bg-white px-3.5 text-[12px] font-semibold text-[#06070a] transition-colors hover:bg-[#ccff00]'
+
+function JamLink({
+  href,
+  label,
+  tone = 'ghost',
+}: {
+  href: string
+  label: string
+  tone?: 'ghost' | 'solid'
+}) {
+  return (
+    <a
+      href={href}
+      target="_blank"
+      rel="noreferrer"
+      onClick={(event) => event.stopPropagation()}
+      className={tone === 'solid' ? solidBtn : ghostBtn}
+    >
+      {label}
+      <span aria-hidden="true">↗</span>
+    </a>
+  )
+}
+
+function JamVideoButton({
+  onClick,
+  tone = 'solid',
+}: {
+  onClick: () => void
+  tone?: 'ghost' | 'solid'
+}) {
+  return (
+    <button
+      type="button"
+      onClick={(event) => {
+        event.stopPropagation()
+        onClick()
+      }}
+      className={tone === 'solid' ? solidBtn : ghostBtn}
+    >
+      영상
+    </button>
+  )
+}
+
+export function GameJamModal({
+  onClose,
+  onOpenEndless,
+}: {
+  onClose: () => void
+  onOpenEndless?: () => void
+}) {
   const titleId = useId()
+  const videoTitleId = useId()
   const [leaving, setLeaving] = useState(false)
+  const [video, setVideo] = useState<{
+    title: string
+    clips: readonly { label: string; src: string }[]
+  } | null>(null)
+  const [clipIndex, setClipIndex] = useState(0)
 
   const requestClose = useCallback(() => {
     if (leaving) return
@@ -172,13 +242,26 @@ export function GameJamModal({ onClose }: { onClose: () => void }) {
     window.setTimeout(onClose, reduce ? 0 : 180)
   }, [leaving, onClose])
 
+  const openVideo = (
+    title: string,
+    clips: readonly { label: string; src: string }[],
+  ) => {
+    setClipIndex(0)
+    setVideo({ title, clips })
+  }
+
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') requestClose()
+      if (event.key !== 'Escape') return
+      if (video) {
+        setVideo(null)
+        return
+      }
+      requestClose()
     }
     window.addEventListener('keydown', onKeyDown)
     return () => window.removeEventListener('keydown', onKeyDown)
-  }, [requestClose])
+  }, [requestClose, video])
 
   return createPortal(
     <div
@@ -195,7 +278,7 @@ export function GameJamModal({ onClose }: { onClose: () => void }) {
         role="dialog"
         aria-modal="true"
         aria-labelledby={titleId}
-        className={`relative z-10 flex max-h-[min(88svh,860px)] w-full max-w-[980px] flex-col overflow-hidden rounded-2xl border border-white/[0.14] bg-[#0a0c12] shadow-[0_32px_90px_-20px_rgb(0_0_0/0.85)] ${leaving ? 'modal-panel-out' : 'modal-panel-in'}`}
+        className={`relative z-10 flex max-h-[min(88svh,860px)] w-full max-w-[1080px] flex-col overflow-hidden rounded-2xl border border-white/[0.14] bg-[#0a0c12] shadow-[0_32px_90px_-20px_rgb(0_0_0/0.85)] ${leaving ? 'modal-panel-out' : 'modal-panel-in'}`}
       >
         <div className="flex items-center justify-between border-b border-white/[0.08] px-5 py-4 md:px-7">
           <p className="font-mono-tech text-[11px] tracking-[0.2em] text-[#ccff00]">
@@ -224,12 +307,25 @@ export function GameJamModal({ onClose }: { onClose: () => void }) {
                   2026. 12. 18.(금) 18:00 – 12. 19.(토) 15:00 · 국민대학교
                   미래관 자율주행스튜디오
                 </p>
-                <p className="mt-5 max-w-2xl text-[15px] leading-7 text-[#9aa5b8]">
-                  같은 주제로 현장에서 팀을 꾸리고, 무박 2일 동안 직접 플레이할
-                  수 있는 게임을 완성합니다.
-                  <br />
-                  "특이점"이라는 주제로 개최되었습니다.
-                </p>
+                <div className="mt-5 max-w-2xl space-y-3 text-[15px] leading-7 text-[#9aa5b8]">
+                  <p>
+                    같은 주제로 현장에서 팀을 꾸리고, 무박 2일 동안 직접
+                    플레이할 수 있는 게임을 완성하는 이게모임 게임잼입니다.
+                    2026년 주제는 "특이점"이었습니다.
+                  </p>
+                  <p>
+                    12월 18일 저녁 체크인 뒤 주제가 공개되었고, 기획자 스피치와
+                    현장 팀 구성으로 3인 8팀, 모두 24명이 모였습니다. 개발은
+                    밤을 넘겨 이어졌고, 다음 날 정오에 제출한 뒤 팀마다 시연과
+                    발표를 진행했습니다.
+                  </p>
+                  <p>
+                    심사는 JQK Labs 양준규 대표님이 맡았습니다. 대상은 끝나지
+                    않는 로딩 바를 무대로 한 ENDLESS, 최우수상은 블랙홀 시설을
+                    탈출하는 Fly me to the singularity입니다. 아래에는 수상작과
+                    함께 출품된 나머지 팀의 작업을 모아 두었습니다.
+                  </p>
+                </div>
               </div>
               <img
                 src="/gamejam-poster-2026.webp"
@@ -320,111 +416,186 @@ export function GameJamModal({ onClose }: { onClose: () => void }) {
               RESULTS
             </p>
             <div className="mt-4 grid gap-4 md:grid-cols-2">
-              {winners.map((winner) => (
-                <article
-                  key={winner.title}
-                  className="overflow-hidden rounded-xl border border-white/[0.1] bg-white/[0.02]"
-                >
-                  <img
-                    src={winner.image}
-                    alt={winner.alt}
-                    width={1280}
-                    height={720}
-                    className="aspect-[16/9] w-full object-cover"
-                  />
-                  <div className="p-4 md:p-5">
-                    <p className="font-mono-tech text-[11px] tracking-[0.14em] text-[#ccff00]">
-                      {winner.place}
-                    </p>
-                    <h4 className="font-display mt-1.5 text-[22px] font-semibold tracking-[-0.02em] text-white">
-                      {winner.title}
-                    </h4>
-                    <p className="mt-1 font-mono-tech text-[11px] text-[#8b95a7]">
-                      {winner.team}
-                    </p>
-                    <p className="mt-3 text-[14px] leading-6 text-[#9aa5b8]">
-                      {winner.summary}
-                    </p>
-                    <div className="mt-4 flex flex-wrap gap-x-4 gap-y-2 font-mono-tech text-[11px]">
-                      <a
-                        href={winner.githubUrl}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="text-white/70 transition-colors hover:text-white"
-                      >
-                        GitHub ↗
-                      </a>
-                      {'youtubeUrl' in winner ? (
-                        <a
-                          href={winner.youtubeUrl}
-                          target="_blank"
-                          rel="noreferrer"
-                          className="text-[#ccff00] transition-colors hover:text-white"
-                        >
-                          YouTube ↗
-                        </a>
-                      ) : null}
+              {winners.map((winner) => {
+                const opensProject =
+                  'opensProject' in winner && Boolean(onOpenEndless)
+                return (
+                  <article
+                    key={winner.title}
+                    className={`group relative overflow-hidden rounded-xl border border-white/[0.1] bg-white/[0.02] ${
+                      opensProject
+                        ? 'cursor-pointer transition-all duration-300 hover:-translate-y-0.5 hover:border-[#ccff00]/50 hover:shadow-[0_18px_40px_-24px_rgb(204_255_0/0.35)]'
+                        : ''
+                    }`}
+                  >
+                    {opensProject ? (
+                      <button
+                        type="button"
+                        onClick={onOpenEndless}
+                        aria-label="ENDLESS 프로젝트 상세 보기"
+                        className="absolute inset-0 z-0 rounded-xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#ccff00]"
+                      />
+                    ) : null}
+                    <img
+                      src={winner.image}
+                      alt={winner.alt}
+                      width={1280}
+                      height={720}
+                      className={`relative z-10 aspect-[16/9] w-full object-cover pointer-events-none ${
+                        opensProject
+                          ? 'transition-transform duration-500 ease-out group-hover:scale-[1.03]'
+                          : ''
+                      }`}
+                    />
+                    <div
+                      className={`relative z-10 p-4 md:p-5 ${opensProject ? 'pointer-events-none' : ''}`}
+                    >
+                      <p className="font-mono-tech text-[11px] tracking-[0.14em] text-[#ccff00]">
+                        {winner.place}
+                      </p>
+                      <h4 className="font-display mt-1.5 text-[22px] font-semibold tracking-[-0.02em] text-white">
+                        {winner.title}
+                      </h4>
+                      <p className="mt-1 font-mono-tech text-[11px] text-[#8b95a7]">
+                        {winner.team}
+                      </p>
+                      <p className="mt-3 text-[14px] leading-6 text-[#9aa5b8]">
+                        {winner.summary}
+                      </p>
+                      <div className="pointer-events-auto mt-4 flex flex-wrap gap-2">
+                        {'videos' in winner ? (
+                          <JamVideoButton
+                            onClick={() => openVideo(winner.title, winner.videos)}
+                          />
+                        ) : null}
+                        {'youtubeUrl' in winner ? (
+                          <JamLink
+                            href={winner.youtubeUrl}
+                            label="YouTube"
+                            tone="solid"
+                          />
+                        ) : null}
+                        <JamLink href={winner.githubUrl} label="GitHub" />
+                      </div>
                     </div>
-                  </div>
-                </article>
-              ))}
+                  </article>
+                )
+              })}
             </div>
 
             <p className="font-mono-tech mt-12 text-[11px] tracking-[0.18em] text-[#ccff00]">
               SUBMISSIONS
             </p>
-            <ul className="mt-4 divide-y divide-white/[0.07] border-y border-white/[0.1]">
+            <ul className="mt-4 grid gap-4 sm:grid-cols-2 md:grid-cols-3">
               {submissions.map((item) => (
                 <li
                   key={item.title}
-                  className="grid gap-3 py-4 md:grid-cols-[minmax(0,1fr)_auto] md:items-center"
+                  className="flex flex-col overflow-hidden rounded-xl border border-white/[0.1] bg-white/[0.02]"
                 >
-                  <div className="min-w-0">
+                  <img
+                    src={item.image}
+                    alt={item.alt}
+                    width={1280}
+                    height={720}
+                    className="aspect-[16/9] w-full object-cover"
+                  />
+                  <div className="flex flex-1 flex-col p-4">
                     <p className="text-[15px] font-semibold text-white">
                       {item.title}
-                      <span className="ml-2 font-mono-tech text-[11px] font-normal text-[#8b95a7]">
-                        {item.members}
-                      </span>
                     </p>
-                    <p className="mt-1 text-[13px] leading-5 text-[#8b95a7]">
+                    <p className="mt-1 font-mono-tech text-[11px] text-[#8b95a7]">
+                      {item.members}
+                    </p>
+                    <p className="mt-2 flex-1 text-[13px] leading-5 text-[#8b95a7]">
                       {item.summary}
                     </p>
-                  </div>
-                  <div className="flex flex-wrap gap-x-4 gap-y-1 font-mono-tech text-[11px]">
-                    {'playUrl' in item ? (
-                      <a
-                        href={item.playUrl}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="text-[#ccff00] transition-colors hover:text-white"
-                      >
-                        플레이 ↗
-                      </a>
-                    ) : null}
-                    <a
-                      href={item.githubUrl}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="text-white/70 transition-colors hover:text-white"
-                    >
-                      GitHub ↗
-                    </a>
-                    {'youtubeUrl' in item ? (
-                      <a
-                        href={item.youtubeUrl}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="text-[#ccff00] transition-colors hover:text-white"
-                      >
-                        YouTube ↗
-                      </a>
-                    ) : null}
+                    <div className="mt-4 flex flex-wrap gap-2">
+                      {'videos' in item ? (
+                        <JamVideoButton
+                          onClick={() => openVideo(item.title, item.videos)}
+                        />
+                      ) : null}
+                      {'playUrl' in item ? (
+                        <JamLink
+                          href={item.playUrl}
+                          label="플레이"
+                          tone="solid"
+                        />
+                      ) : null}
+                      <JamLink href={item.githubUrl} label="GitHub" />
+                    </div>
                   </div>
                 </li>
               ))}
             </ul>
           </div>
         </div>
+
+        {video ? (
+          <div className="absolute inset-0 z-20 flex items-center justify-center bg-[#040508]/80 p-4 backdrop-blur-sm">
+            <button
+              type="button"
+              aria-label="영상 닫기"
+              onClick={() => setVideo(null)}
+              className="absolute inset-0"
+            />
+            <div
+              role="dialog"
+              aria-modal="true"
+              aria-labelledby={videoTitleId}
+              className="relative z-10 w-full max-w-[860px] overflow-hidden rounded-2xl border border-white/[0.14] bg-[#0a0c12] shadow-[0_32px_90px_-20px_rgb(0_0_0/0.85)]"
+            >
+              <div className="flex items-center justify-between border-b border-white/[0.08] px-5 py-4">
+                <div>
+                  <p className="font-mono-tech text-[11px] tracking-[0.2em] text-[#ccff00]">
+                    PLAYBACK
+                  </p>
+                  <h4
+                    id={videoTitleId}
+                    className="mt-1 text-[16px] font-semibold text-white"
+                  >
+                    {video.title}
+                  </h4>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setVideo(null)}
+                  className="inline-flex min-h-[36px] items-center rounded-full border border-white/[0.1] px-3.5 font-mono-tech text-[11px] tracking-[0.12em] text-white/70 transition-colors hover:border-white/30 hover:text-white"
+                >
+                  CLOSE
+                </button>
+              </div>
+              {video.clips.length > 1 ? (
+                <div className="flex flex-wrap gap-2 border-b border-white/[0.08] px-5 py-3">
+                  {video.clips.map((clip, index) => (
+                    <button
+                      key={clip.src}
+                      type="button"
+                      onClick={() => setClipIndex(index)}
+                      className={`inline-flex h-8 items-center rounded-full px-3 text-[12px] font-medium transition-colors ${
+                        index === clipIndex
+                          ? 'bg-white text-[#06070a]'
+                          : 'border border-white/[0.16] bg-white/[0.04] text-white hover:border-white/40'
+                      }`}
+                    >
+                      {clip.label}
+                    </button>
+                  ))}
+                </div>
+              ) : null}
+              <video
+                key={video.clips[clipIndex]?.src}
+                src={video.clips[clipIndex]?.src}
+                controls
+                autoPlay
+                playsInline
+                className="aspect-video w-full bg-black"
+              >
+                이 브라우저는 영상 재생을 지원하지 않습니다.
+              </video>
+            </div>
+          </div>
+        ) : null}
       </div>
     </div>,
     document.body,
