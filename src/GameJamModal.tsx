@@ -140,7 +140,7 @@ const submissions = [
     image: '/games/aizathoth-cover.webp',
     alt: 'Wake up Aizathoth 메인 화면. START 메뉴가 있는 타이틀',
     githubUrl: 'https://github.com/studysnack/wake_up_aizathoth',
-    videos: [{ label: '트레일러', src: '/games/videos/aizathoth.mp4' }],
+    videos: [{ label: '시연', src: '/games/videos/aizathoth.mp4' }],
   },
   {
     title: 'NOA',
@@ -295,124 +295,18 @@ export function GameJamModal({
 
         <div className="overflow-y-auto overflow-x-hidden">
           <div className="p-5 md:p-8">
-            <div className="grid gap-8 md:grid-cols-[minmax(0,1fr)_200px] md:items-start">
-              <div>
-                <h3
-                  id={titleId}
-                  className="font-display text-[34px] font-semibold leading-none tracking-[-0.03em] text-white md:text-[44px]"
-                >
-                  이게모임 게임잼'26
-                </h3>
-                <p className="mt-3 font-mono-tech text-[11px] text-[#8b95a7]">
-                  2026. 12. 18.(금) 18:00 – 12. 19.(토) 15:00 · 국민대학교
-                  미래관 자율주행스튜디오
-                </p>
-                <div className="mt-5 max-w-2xl space-y-3 text-[15px] leading-7 text-[#9aa5b8]">
-                  <p>
-                    같은 주제로 현장에서 팀을 꾸리고, 무박 2일 동안 직접
-                    플레이할 수 있는 게임을 완성하는 이게모임 게임잼입니다.
-                    2026년 주제는 "특이점"이었습니다.
-                  </p>
-                  <p>
-                    12월 18일 저녁 체크인 뒤 주제가 공개되었고, 기획자 스피치와
-                    현장 팀 구성으로 3인 8팀, 모두 24명이 모였습니다. 개발은
-                    밤을 넘겨 이어졌고, 다음 날 정오에 제출한 뒤 팀마다 시연과
-                    발표를 진행했습니다.
-                  </p>
-                  <p>
-                    심사는 JQK Labs 양준규 대표님이 맡았습니다. 대상은 끝나지
-                    않는 로딩 바를 무대로 한 ENDLESS, 최우수상은 블랙홀 시설을
-                    탈출하는 Fly me to the singularity입니다. 아래에는 수상작과
-                    함께 출품된 나머지 팀의 작업을 모아 두었습니다.
-                  </p>
-                </div>
-              </div>
-              <img
-                src="/gamejam-poster-2026.webp"
-                alt="이게모임 게임잼'26 포스터"
-                width={1080}
-                height={1527}
-                className="hidden w-full rounded-xl border border-white/[0.1] md:block"
-              />
-            </div>
-
-            <div className="mt-8 grid gap-3 sm:grid-cols-2">
-              <img
-                src="/gamejam-2026-still-reveal.webp"
-                alt="주제 공개 때 참가자들이 스크린의 특이점을 보고 있는 모습"
-                width={1350}
-                height={1800}
-                className="aspect-[3/2] w-full rounded-xl border border-white/[0.1] object-cover"
-              />
-              <img
-                src="/gamejam-2026-still-work.webp"
-                alt="자율주행스튜디오에서 팀별로 게임을 만들고 있는 모습"
-                width={1800}
-                height={1350}
-                className="aspect-[3/2] w-full rounded-xl border border-white/[0.1] object-cover"
-              />
-            </div>
-
-            <dl className="mt-8 grid gap-3 sm:grid-cols-3">
-              {facts.map((fact) => (
-                <div
-                  key={fact.label}
-                  className="rounded-xl border border-white/[0.09] bg-white/[0.03] px-4 py-3"
-                >
-                  <dt className="font-mono-tech text-[10px] tracking-[0.16em] text-[#ccff00]">
-                    {fact.label}
-                  </dt>
-                  <dd className="mt-1 text-[16px] font-semibold text-white">
-                    {fact.value}
-                  </dd>
-                  <dd className="text-[13px] text-[#8b95a7]">{fact.sub}</dd>
-                </div>
-              ))}
-            </dl>
-
-            <p className="font-mono-tech mt-10 text-[11px] tracking-[0.18em] text-[#ccff00]">
-              TIMELINE
+            <h3
+              id={titleId}
+              className="font-display text-[34px] font-semibold leading-none tracking-[-0.03em] text-white md:text-[44px]"
+            >
+              이게모임 게임잼'26
+            </h3>
+            <p className="mt-3 font-mono-tech text-[11px] text-[#8b95a7]">
+              2026. 12. 18.(금) 18:00 – 12. 19.(토) 15:00 · 국민대학교
+              미래관 자율주행스튜디오
             </p>
-            <div className="mt-4 grid gap-8 lg:grid-cols-2 lg:gap-10">
-              {timeline.map((day) => (
-                <section key={day.day} aria-label={`${day.day} ${day.date}`}>
-                  <p className="flex items-baseline gap-3">
-                    <span className="font-display text-[20px] font-semibold tracking-[-0.02em] text-white">
-                      {day.day}
-                    </span>
-                    <span className="font-mono-tech text-[11px] text-[#8b95a7]">
-                      {day.date}
-                    </span>
-                  </p>
-                  <ol className="mt-3 divide-y divide-white/[0.07] border-y border-white/[0.1]">
-                    {day.slots.map((slot) => (
-                      <li
-                        key={slot.time}
-                        className="grid grid-cols-[104px_minmax(0,1fr)] gap-x-4 py-3.5"
-                      >
-                        <span
-                          className={`font-mono-tech pt-0.5 text-[11px] ${slot.key ? 'text-[#ccff00]' : 'text-[#8b95a7]'}`}
-                        >
-                          {slot.time}
-                        </span>
-                        <div className="min-w-0">
-                          <p
-                            className={`text-[15px] font-semibold leading-6 ${slot.key ? 'text-[#ccff00]' : 'text-white'}`}
-                          >
-                            {slot.title}
-                          </p>
-                          <p className="mt-0.5 text-[13px] leading-5 text-[#8b95a7]">
-                            {slot.note}
-                          </p>
-                        </div>
-                      </li>
-                    ))}
-                  </ol>
-                </section>
-              ))}
-            </div>
 
-            <p className="font-mono-tech mt-12 text-[11px] tracking-[0.18em] text-[#ccff00]">
+            <p className="font-mono-tech mt-8 text-[11px] tracking-[0.18em] text-[#ccff00]">
               RESULTS
             </p>
             <div className="mt-4 grid gap-4 md:grid-cols-2">
@@ -528,6 +422,111 @@ export function GameJamModal({
                 </li>
               ))}
             </ul>
+
+            <p className="font-mono-tech mt-12 text-[11px] tracking-[0.18em] text-[#ccff00]">
+              TIMELINE
+            </p>
+            <dl className="mt-4 grid gap-3 sm:grid-cols-3">
+              {facts.map((fact) => (
+                <div
+                  key={fact.label}
+                  className="rounded-xl border border-white/[0.09] bg-white/[0.03] px-4 py-3"
+                >
+                  <dt className="font-mono-tech text-[10px] tracking-[0.16em] text-[#ccff00]">
+                    {fact.label}
+                  </dt>
+                  <dd className="mt-1 text-[16px] font-semibold text-white">
+                    {fact.value}
+                  </dd>
+                  <dd className="text-[13px] text-[#8b95a7]">{fact.sub}</dd>
+                </div>
+              ))}
+            </dl>
+            <div className="mt-6 grid gap-8 lg:grid-cols-2 lg:gap-10">
+              {timeline.map((day) => (
+                <section key={day.day} aria-label={`${day.day} ${day.date}`}>
+                  <p className="flex items-baseline gap-3">
+                    <span className="font-display text-[20px] font-semibold tracking-[-0.02em] text-white">
+                      {day.day}
+                    </span>
+                    <span className="font-mono-tech text-[11px] text-[#8b95a7]">
+                      {day.date}
+                    </span>
+                  </p>
+                  <ol className="mt-3 divide-y divide-white/[0.07] border-y border-white/[0.1]">
+                    {day.slots.map((slot) => (
+                      <li
+                        key={slot.time}
+                        className="grid grid-cols-[104px_minmax(0,1fr)] gap-x-4 py-3.5"
+                      >
+                        <span
+                          className={`font-mono-tech pt-0.5 text-[11px] ${slot.key ? 'text-[#ccff00]' : 'text-[#8b95a7]'}`}
+                        >
+                          {slot.time}
+                        </span>
+                        <div className="min-w-0">
+                          <p
+                            className={`text-[15px] font-semibold leading-6 ${slot.key ? 'text-[#ccff00]' : 'text-white'}`}
+                          >
+                            {slot.title}
+                          </p>
+                          <p className="mt-0.5 text-[13px] leading-5 text-[#8b95a7]">
+                            {slot.note}
+                          </p>
+                        </div>
+                      </li>
+                    ))}
+                  </ol>
+                </section>
+              ))}
+            </div>
+
+            <p className="font-mono-tech mt-12 text-[11px] tracking-[0.18em] text-[#ccff00]">
+              PHOTOS
+            </p>
+            <div className="mt-4 grid gap-3 md:grid-cols-[200px_minmax(0,1fr)] md:items-start">
+              <img
+                src="/gamejam-poster-2026.webp"
+                alt="이게모임 게임잼'26 포스터"
+                width={1080}
+                height={1527}
+                className="w-full rounded-xl border border-white/[0.1]"
+              />
+              <div className="grid gap-3 sm:grid-cols-2">
+                <img
+                  src="/gamejam-2026-still-reveal.webp"
+                  alt="주제 공개 때 참가자들이 스크린의 특이점을 보고 있는 모습"
+                  width={1350}
+                  height={1800}
+                  className="aspect-[3/2] w-full rounded-xl border border-white/[0.1] object-cover"
+                />
+                <img
+                  src="/gamejam-2026-still-work.webp"
+                  alt="자율주행스튜디오에서 팀별로 게임을 만들고 있는 모습"
+                  width={1800}
+                  height={1350}
+                  className="aspect-[3/2] w-full rounded-xl border border-white/[0.1] object-cover"
+                />
+              </div>
+            </div>
+            <div className="mt-6 max-w-2xl space-y-3 text-[15px] leading-7 text-[#9aa5b8]">
+              <p>
+                같은 주제로 현장에서 팀을 꾸리고, 무박 2일 동안 직접 플레이할 수
+                있는 게임을 완성하는 이게모임 게임잼입니다. 2026년 주제는
+                "특이점"이었습니다.
+              </p>
+              <p>
+                12월 18일 저녁 체크인 뒤 주제가 공개되었고, 기획자 스피치와 현장
+                팀 구성으로 3인 8팀, 모두 24명이 모였습니다. 개발은 밤을 넘겨
+                이어졌고, 다음 날 정오에 제출한 뒤 팀마다 시연과 발표를
+                진행했습니다.
+              </p>
+              <p>
+                심사는 JQK Labs 양준규 대표님이 맡았습니다. 대상은 끝나지 않는
+                로딩 바를 무대로 한 ENDLESS, 최우수상은 블랙홀 시설을 탈출하는
+                Fly me to the singularity입니다.
+              </p>
+            </div>
           </div>
         </div>
 
