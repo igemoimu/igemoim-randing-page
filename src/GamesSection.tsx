@@ -10,6 +10,7 @@ const TRANSCEND_LIGHTS = {
   summary:
     '휴대폰이 지팡이가 되는 2인 협동 마법학교 액션입니다. AR 이미지 인식과 자이로로 화면을 가리키고 누르는 것만으로 룬 교실, 암흑 복도, 공명 보스전까지 세 교시를 함께 클리어합니다.',
   cover: '/games/transcend-cover.webp',
+  coverAlt: 'Transcend Lights 타이틀 화면. 마법진 위에 선 두 마법소녀',
   githubUrl: 'https://github.com/Team-Waaang/transcend-lights',
   youtubeUrl: 'https://youtu.be/V0PtipGv1Rg?si=ScTvuoYnzpyDtYRY',
   releasesUrl: 'https://github.com/Team-Waaang/transcend-lights/releases/latest',
@@ -48,36 +49,77 @@ const TRANSCEND_LIGHTS = {
   team: '팀~원 · 강현준, 김한결, 배시현, 성도윤',
 } as const
 
+const ENDLESS = {
+  code: '02',
+  title: 'ENDLESS',
+  award: "이게모임 게임잼'26 1등",
+  tagline: '로딩이 끝나지 않는 동안, 남은 퍼센트 안으로 들어갑니다.',
+  meta: '2026 · 로딩 바 미니게임 · PC',
+  summary:
+    '로딩 바가 99%에서 멈추면, 남은 구간이 다음 게임이 됩니다. 줄 당기기부터 배관 연결, 3D 미로, 자동 러너까지 짧은 게임이 이어지고, 마지막에는 숫자가 폭주합니다.',
+  cover: '/games/endless-cover.webp',
+  coverAlt: 'ENDLESS 엔딩 화면. 초록 네온 고리와 숫자 사이에서 캐릭터가 서 있다',
+  githubUrl: 'https://github.com/26IgemoimJAM/endless',
+  youtubeUrl: 'https://youtu.be/xBQ9yzLiGoY?si=oJZTsln1vL9xbYYV',
+  specs: [
+    { label: 'GENRE', value: '로딩 바를 무대로 한 미니게임 연속 플레이' },
+    { label: 'FLOW', value: '평면 퍼즐 7종 뒤에 3D 미로 · 러너 · 탑 · 큐브 · 비행' },
+    { label: 'PLATFORM', value: 'PC' },
+    { label: 'ENGINE', value: 'Unity 6' },
+  ],
+  chapters: [
+    {
+      code: '01 · 로딩',
+      image: '/games/endless-p1.webp',
+      alt: 'ENDLESS 로딩 바가 99.995%에서 멈춘 화면',
+      desc: '바가 끝에 가까워질수록 남은 구간이 확대되고, 그 안에서 다음 게임이 시작됩니다.',
+    },
+    {
+      code: '02 · 퍼즐',
+      image: '/games/endless-p2.webp',
+      alt: 'ENDLESS 배관 연결 미니게임 화면',
+      desc: '줄 당기기, 블록, 전구, 화살표, 망치, 길 그리기, 배관 연결이 박자에 맞춰 이어집니다.',
+    },
+    {
+      code: '03 · 3D',
+      image: '/games/endless-p3.webp',
+      alt: 'ENDLESS 자동 러너 화면. 네온 복도를 달리는 캐릭터',
+      desc: '미로와 러너, 계단 탑, 큐브, 협곡 비행을 지나면 로딩 숫자가 끝없이 늘어납니다.',
+    },
+  ],
+  highlights: [
+    '하나의 로딩 바가 확대되며 미니게임과 엔딩까지 이어지는 구조',
+    '줄 당기기, 블록 쌓기, 전구 켜기, 화살표, 망치, 길 그리기, 배관 연결',
+    '3D 미로 탈출, 자동 러너, 계단 탑 쌓기, 큐브 채우기, 협곡 비행',
+    '마지막 게임 뒤 퍼센트가 폭주하고, 화면이 하얗게 터지는 엔딩',
+  ],
+  team: '팀 ENDLESS · 이수연, 전희재, 배시현',
+} as const
+
 const upcomingGames = [
-  {
-    id: '02',
-    code: '02',
-    title: 'PROJECT 02',
-    stage: 'PROTOTYPING',
-    summary: '주간 리뷰와 플레이테스트를 거쳐 다듬고 있는 프로젝트입니다.',
-    surface: 'game-surface-2',
-  },
   {
     id: '03',
     code: '03',
     title: 'PROJECT 03',
-    stage: 'GAME JAM SLOT',
-    summary: '12월 게임잼과 학기 말 시연 결과물이 이곳에 아카이브됩니다.',
+    stage: 'ARCHIVE SLOT',
+    summary: '학기 말 시연 결과물이 이곳에 아카이브됩니다.',
     surface: 'game-surface-3',
   },
 ] as const
 
+type FeaturedId = 'transcend' | 'endless'
+
 export function GamesSection() {
-  const [detailOpen, setDetailOpen] = useState(false)
+  const [detail, setDetail] = useState<FeaturedId | null>(null)
 
   useEffect(() => {
-    if (!detailOpen) return
+    if (!detail) return
     const prev = document.body.style.overflow
     document.body.style.overflow = 'hidden'
     return () => {
       document.body.style.overflow = prev
     }
-  }, [detailOpen])
+  }, [detail])
 
   return (
     <section
@@ -99,66 +141,16 @@ export function GamesSection() {
         </div>
 
         <div className="mt-14 grid gap-6 md:grid-cols-3">
-          <button
-            type="button"
-            onClick={() => setDetailOpen(true)}
-            aria-label="Transcend Lights 상세 보기"
-            className="group flex flex-col overflow-hidden rounded-2xl border border-white/[0.12] bg-[#0c0e14] text-left transition-all duration-300 hover:-translate-y-1 hover:border-[#38d6f5]/50 hover:shadow-[0_24px_60px_-24px_rgb(56_214_245/0.25)]"
-          >
-            <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#060810]">
-              <img
-                src={TRANSCEND_LIGHTS.cover}
-                alt="Transcend Lights 타이틀 화면. 마법진 위에 선 두 마법소녀"
-                width={1280}
-                height={720}
-                loading="lazy"
-                className="block h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.04]"
-              />
-              <div
-                className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0c0e14] via-transparent to-[#06070a]/45"
-                aria-hidden="true"
-              />
-              <div className="absolute left-3.5 top-3.5">
-                <span className="rounded-[4px] bg-[#06070a]/80 px-2 py-0.5 font-mono-tech text-[10px] tracking-[0.14em] text-[#38d6f5] backdrop-blur-sm">
-                  01
-                </span>
-              </div>
-            </div>
-
-            <div className="flex flex-1 flex-col justify-between p-6">
-              <div>
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                  <p className="font-mono-tech text-[10px] tracking-[0.06em] text-[#8b95a7]">
-                    {TRANSCEND_LIGHTS.meta}
-                  </p>
-                  <span className="inline-flex items-center gap-1.5 text-[12px] font-semibold tracking-[-0.01em] text-[#f3ca63]">
-                    <span
-                      className="h-1.5 w-1.5 rotate-45 bg-[#f3ca63]"
-                      aria-hidden="true"
-                    />
-                    AI 해커톤 대상
-                  </span>
-                </div>
-                <h3 className="font-display mt-2 text-[22px] font-semibold tracking-[-0.02em] text-white transition-colors group-hover:text-[#38d6f5]">
-                  {TRANSCEND_LIGHTS.title}
-                </h3>
-                <p className="mt-2.5 text-[14px] leading-6 text-[#9aa5b8]">
-                  {TRANSCEND_LIGHTS.summary}
-                </p>
-              </div>
-              <div className="mt-5 flex items-center justify-between border-t border-white/[0.08] pt-4">
-                <span className="font-mono-tech text-[11px] text-[#38d6f5]">
-                  자세히 보기
-                </span>
-                <span
-                  aria-hidden="true"
-                  className="text-sm text-white/70 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:text-[#38d6f5]"
-                >
-                  ↗
-                </span>
-              </div>
-            </div>
-          </button>
+          <FeaturedCard
+            game={TRANSCEND_LIGHTS}
+            awardLabel="AI 해커톤 대상"
+            onOpen={() => setDetail('transcend')}
+          />
+          <FeaturedCard
+            game={ENDLESS}
+            awardLabel="게임잼 1등"
+            onOpen={() => setDetail('endless')}
+          />
 
           {upcomingGames.map((item) => (
             <article
@@ -210,14 +202,113 @@ export function GamesSection() {
         </div>
       </div>
 
-      {detailOpen ? (
-        <TranscendLightsModal onClose={() => setDetailOpen(false)} />
+      {detail === 'transcend' ? (
+        <GameDetailModal
+          game={TRANSCEND_LIGHTS}
+          showcase="01 / GAME SHOWCASE"
+          chapterLabel="3 CLASSES · GAMEPLAY"
+          thirdLink={{ href: TRANSCEND_LIGHTS.releasesUrl, label: '다운로드' }}
+          onClose={() => setDetail(null)}
+        />
+      ) : null}
+      {detail === 'endless' ? (
+        <GameDetailModal
+          game={ENDLESS}
+          showcase="02 / GAME SHOWCASE"
+          chapterLabel="3 BEATS · GAMEPLAY"
+          onClose={() => setDetail(null)}
+        />
       ) : null}
     </section>
   )
 }
 
-function TranscendLightsModal({ onClose }: { onClose: () => void }) {
+function FeaturedCard({
+  game,
+  awardLabel,
+  onOpen,
+}: {
+  game: typeof TRANSCEND_LIGHTS | typeof ENDLESS
+  awardLabel: string
+  onOpen: () => void
+}) {
+  return (
+    <button
+      type="button"
+      onClick={onOpen}
+      aria-label={`${game.title} 상세 보기`}
+      className="group flex flex-col overflow-hidden rounded-2xl border border-white/[0.12] bg-[#0c0e14] text-left transition-all duration-300 hover:-translate-y-1 hover:border-[#38d6f5]/50 hover:shadow-[0_24px_60px_-24px_rgb(56_214_245/0.25)]"
+    >
+      <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#060810]">
+        <img
+          src={game.cover}
+          alt={game.coverAlt}
+          width={1280}
+          height={720}
+          loading="lazy"
+          className="block h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.04]"
+        />
+        <div
+          className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0c0e14] via-transparent to-[#06070a]/45"
+          aria-hidden="true"
+        />
+        <div className="absolute left-3.5 top-3.5">
+          <span className="rounded-[4px] bg-[#06070a]/80 px-2 py-0.5 font-mono-tech text-[10px] tracking-[0.14em] text-[#38d6f5] backdrop-blur-sm">
+            {game.code}
+          </span>
+        </div>
+      </div>
+
+      <div className="flex flex-1 flex-col justify-between p-6">
+        <div>
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <p className="font-mono-tech text-[10px] tracking-[0.06em] text-[#8b95a7]">
+              {game.meta}
+            </p>
+            <span className="inline-flex items-center gap-1.5 text-[12px] font-semibold tracking-[-0.01em] text-[#f3ca63]">
+              <span
+                className="h-1.5 w-1.5 rotate-45 bg-[#f3ca63]"
+                aria-hidden="true"
+              />
+              {awardLabel}
+            </span>
+          </div>
+          <h3 className="font-display mt-2 text-[22px] font-semibold tracking-[-0.02em] text-white transition-colors group-hover:text-[#38d6f5]">
+            {game.title}
+          </h3>
+          <p className="mt-2.5 text-[14px] leading-6 text-[#9aa5b8]">
+            {game.summary}
+          </p>
+        </div>
+        <div className="mt-5 flex items-center justify-between border-t border-white/[0.08] pt-4">
+          <span className="font-mono-tech text-[11px] text-[#38d6f5]">
+            자세히 보기
+          </span>
+          <span
+            aria-hidden="true"
+            className="text-sm text-white/70 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:text-[#38d6f5]"
+          >
+            ↗
+          </span>
+        </div>
+      </div>
+    </button>
+  )
+}
+
+function GameDetailModal({
+  game,
+  showcase,
+  chapterLabel,
+  thirdLink,
+  onClose,
+}: {
+  game: typeof TRANSCEND_LIGHTS | typeof ENDLESS
+  showcase: string
+  chapterLabel: string
+  thirdLink?: { href: string; label: string }
+  onClose: () => void
+}) {
   const titleId = useId()
   const [leaving, setLeaving] = useState(false)
 
@@ -256,7 +347,7 @@ function TranscendLightsModal({ onClose }: { onClose: () => void }) {
       >
         <div className="flex items-center justify-between border-b border-white/[0.08] px-5 py-4 md:px-7">
           <p className="font-mono-tech text-[11px] tracking-[0.2em] text-[#38d6f5]">
-            01 / GAME SHOWCASE
+            {showcase}
           </p>
           <button
             type="button"
@@ -270,8 +361,8 @@ function TranscendLightsModal({ onClose }: { onClose: () => void }) {
         <div className="overflow-y-auto overflow-x-hidden p-5 md:p-8">
           <div className="overflow-hidden rounded-xl border border-white/[0.1] bg-[#060810]">
             <img
-              src={TRANSCEND_LIGHTS.cover}
-              alt="Transcend Lights 타이틀 화면"
+              src={game.cover}
+              alt={game.coverAlt}
               width={1280}
               height={720}
               className="block h-auto w-full"
@@ -281,56 +372,81 @@ function TranscendLightsModal({ onClose }: { onClose: () => void }) {
           <div className="mt-7 flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
             <div>
               <p className="inline-flex items-center gap-2 border-l-2 border-[#f3ca63] pl-3 text-[13px] font-semibold tracking-[-0.01em] text-[#f3ca63]">
-                {TRANSCEND_LIGHTS.award}
+                {game.award}
               </p>
               <h3
                 id={titleId}
                 className="font-display mt-3 text-[32px] font-bold leading-tight tracking-[-0.03em] text-white md:text-[42px]"
               >
-                {TRANSCEND_LIGHTS.title}
+                {game.title}
               </h3>
-              <p className="mt-2 text-[15px] text-white/80">
-                {TRANSCEND_LIGHTS.tagline}
-              </p>
+              <p className="mt-2 text-[15px] text-white/80">{game.tagline}</p>
             </div>
 
             <div className="flex flex-wrap gap-2.5">
-              <a
-                href={TRANSCEND_LIGHTS.youtubeUrl}
-                target="_blank"
-                rel="noreferrer"
-                className="inline-flex h-10 items-center gap-2 rounded-full bg-white px-5 text-[13px] font-semibold text-[#06070a] transition-colors hover:bg-[#38d6f5]"
-              >
-                플레이 영상
-                <span aria-hidden="true">↗</span>
-              </a>
-              <a
-                href={TRANSCEND_LIGHTS.githubUrl}
-                target="_blank"
-                rel="noreferrer"
-                className="inline-flex h-10 items-center gap-2 rounded-full border border-white/[0.16] bg-white/[0.03] px-4 text-[13px] font-medium text-white transition-colors hover:border-white/40 hover:bg-white/[0.08]"
-              >
-                GitHub
-                <span aria-hidden="true">↗</span>
-              </a>
-              <a
-                href={TRANSCEND_LIGHTS.releasesUrl}
-                target="_blank"
-                rel="noreferrer"
-                className="inline-flex h-10 items-center gap-2 rounded-full border border-white/[0.16] bg-white/[0.03] px-4 text-[13px] font-medium text-white transition-colors hover:border-white/40 hover:bg-white/[0.08]"
-              >
-                다운로드
-                <span aria-hidden="true">↗</span>
-              </a>
+              {game.code === '02' ? (
+                <>
+                  <a
+                    href={game.githubUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex h-10 items-center gap-2 rounded-full border border-white/[0.16] bg-white/[0.03] px-4 text-[13px] font-medium text-white transition-colors hover:border-white/40 hover:bg-white/[0.08]"
+                  >
+                    GitHub
+                    <span aria-hidden="true">↗</span>
+                  </a>
+                  <a
+                    href={game.youtubeUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex h-10 items-center gap-2 rounded-full bg-white px-5 text-[13px] font-semibold text-[#06070a] transition-colors hover:bg-[#38d6f5]"
+                  >
+                    YouTube
+                    <span aria-hidden="true">↗</span>
+                  </a>
+                </>
+              ) : (
+                <>
+                  <a
+                    href={game.youtubeUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex h-10 items-center gap-2 rounded-full bg-white px-5 text-[13px] font-semibold text-[#06070a] transition-colors hover:bg-[#38d6f5]"
+                  >
+                    플레이 영상
+                    <span aria-hidden="true">↗</span>
+                  </a>
+                  <a
+                    href={game.githubUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex h-10 items-center gap-2 rounded-full border border-white/[0.16] bg-white/[0.03] px-4 text-[13px] font-medium text-white transition-colors hover:border-white/40 hover:bg-white/[0.08]"
+                  >
+                    GitHub
+                    <span aria-hidden="true">↗</span>
+                  </a>
+                </>
+              )}
+              {thirdLink ? (
+                <a
+                  href={thirdLink.href}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex h-10 items-center gap-2 rounded-full border border-white/[0.16] bg-white/[0.03] px-4 text-[13px] font-medium text-white transition-colors hover:border-white/40 hover:bg-white/[0.08]"
+                >
+                  {thirdLink.label}
+                  <span aria-hidden="true">↗</span>
+                </a>
+              ) : null}
             </div>
           </div>
 
           <p className="mt-5 max-w-3xl text-[15px] leading-7 text-[#9aa5b8]">
-            {TRANSCEND_LIGHTS.summary}
+            {game.summary}
           </p>
 
           <dl className="mt-7 grid gap-3 sm:grid-cols-2">
-            {TRANSCEND_LIGHTS.specs.map((spec) => (
+            {game.specs.map((spec) => (
               <div
                 key={spec.label}
                 className="rounded-xl border border-white/[0.08] bg-white/[0.025] p-4"
@@ -346,10 +462,10 @@ function TranscendLightsModal({ onClose }: { onClose: () => void }) {
           </dl>
 
           <p className="font-mono-tech mt-9 text-[11px] tracking-[0.18em] text-[#38d6f5]">
-            3 CLASSES · GAMEPLAY
+            {chapterLabel}
           </p>
           <div className="mt-3 grid gap-4 md:grid-cols-3">
-            {TRANSCEND_LIGHTS.chapters.map((chapter) => (
+            {game.chapters.map((chapter) => (
               <article
                 key={chapter.code}
                 className="overflow-hidden rounded-xl border border-white/[0.08] bg-white/[0.02]"
@@ -378,8 +494,11 @@ function TranscendLightsModal({ onClose }: { onClose: () => void }) {
             KEY FEATURES
           </p>
           <ul className="mt-3 divide-y divide-white/[0.08] border-y border-white/[0.08]">
-            {TRANSCEND_LIGHTS.highlights.map((line, index) => (
-              <li key={line} className="flex gap-3 py-3.5 text-[14px] leading-6 text-white/85">
+            {game.highlights.map((line, index) => (
+              <li
+                key={line}
+                className="flex gap-3 py-3.5 text-[14px] leading-6 text-white/85"
+              >
                 <span className="font-mono-tech shrink-0 text-[11px] text-[#38d6f5]">
                   {String(index + 1).padStart(2, '0')}
                 </span>
@@ -389,7 +508,7 @@ function TranscendLightsModal({ onClose }: { onClose: () => void }) {
           </ul>
 
           <p className="mt-6 font-mono-tech text-[11px] text-[#8b95a7]">
-            {TRANSCEND_LIGHTS.team}
+            {game.team}
           </p>
         </div>
       </div>

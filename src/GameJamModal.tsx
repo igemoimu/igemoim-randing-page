@@ -84,6 +84,83 @@ const facts = [
   { label: 'JUDGE', value: '양준규 대표님', sub: 'JQK Labs' },
 ]
 
+const winners = [
+  {
+    place: '1등',
+    title: 'ENDLESS',
+    team: '이수연, 전희재, 배시현',
+    summary:
+      '로딩 바가 끝나지 않는 동안, 남은 퍼센트 안으로 들어가 미니게임을 이어 가는 게임입니다.',
+    image: '/games/endless-cover.webp',
+    alt: 'ENDLESS 엔딩 화면',
+    githubUrl: 'https://github.com/26IgemoimJAM/endless',
+    youtubeUrl: 'https://youtu.be/xBQ9yzLiGoY?si=oJZTsln1vL9xbYYV',
+  },
+  {
+    place: '2등',
+    title: 'Fly me to the singularity',
+    team: '정희섭, 문휘주, 이승주',
+    summary:
+      '무너진 특이점 에너지 수확 시설에서, 블랙홀로 뛰어들어 그 힘으로 솟아오르며 탈출하는 게임입니다.',
+    image: '/games/fly-cover.webp',
+    alt: 'Fly me to the singularity 플레이 화면. 조각 합치기 안내',
+    githubUrl: 'https://github.com/papa0601/gamejam',
+  },
+] as const
+
+const submissions = [
+  {
+    title: 'ENDLESS',
+    members: '이수연, 전희재, 배시현',
+    summary: '끝나지 않는 로딩 바 안으로 들어가 미니게임을 이어 갑니다.',
+    githubUrl: 'https://github.com/26IgemoimJAM/endless',
+    youtubeUrl: 'https://youtu.be/xBQ9yzLiGoY?si=oJZTsln1vL9xbYYV',
+  },
+  {
+    title: 'Fly me to the singularity',
+    members: '정희섭, 문휘주, 이승주',
+    summary: '점프, 펜로즈 과정, 중력건으로 블랙홀 시설을 빠져나갑니다.',
+    githubUrl: 'https://github.com/papa0601/gamejam',
+  },
+  {
+    title: '나의하루',
+    members: '김치우, 조현우, 최우찬',
+    summary: '캠퍼스에서 하루를 보내는 동안, 제한 시간 안에 세 구간을 통과합니다.',
+    githubUrl: 'https://github.com/d00sa/GameJam',
+  },
+  {
+    title: '인간실격',
+    members: '규찬, 권우석, 혜민',
+    summary: '사람을 받지 않는 시설의 비인간 개체 출입 심사를 통과하는 1인칭 게임입니다.',
+    githubUrl: 'https://github.com/a1paka12/Gamejam',
+  },
+  {
+    title: 'Wake up Aizathoth',
+    members: '최승한, 송윤지, 안제하',
+    summary: '네 개의 악기와 법칙으로, 퍼즐을 풀 때마다 음악이 하나씩 멈추는 2D 서사 퍼즐입니다.',
+    githubUrl: 'https://github.com/studysnack/wake_up_aizathoth',
+  },
+  {
+    title: 'NOA',
+    members: '박지은, 고동현, 조인준',
+    summary: '사라진 AI NOA의 진실을, 탐색과 증거 수집과 추리로 따라가는 2D 어드벤처입니다.',
+    githubUrl: 'https://github.com/donghyun2-git/Noah',
+  },
+  {
+    title: '더블 싱귤러리티',
+    members: '김도건, 성도윤, 송윤아',
+    summary: '팀 이중특이점의 출품작입니다. 브라우저에서 바로 플레이할 수 있습니다.',
+    githubUrl: 'https://github.com/AmenoRica/games/tree/main/docs/singularity',
+    playUrl: 'https://games.ameno.cc/singularity',
+  },
+  {
+    title: '회오리 털 복복',
+    members: '조현호, 조은진, 최진서',
+    summary: '고양이 털을 빗겨, 뒤틀린 장난감 가게를 아침 전에 되돌리는 비주얼 노벨입니다.',
+    githubUrl: 'https://github.com/chohyeonho/2026-jam',
+  },
+] as const
+
 export function GameJamModal({ onClose }: { onClose: () => void }) {
   const titleId = useId()
   const [leaving, setLeaving] = useState(false)
@@ -238,6 +315,114 @@ export function GameJamModal({ onClose }: { onClose: () => void }) {
                 </section>
               ))}
             </div>
+
+            <p className="font-mono-tech mt-12 text-[11px] tracking-[0.18em] text-[#ccff00]">
+              RESULTS
+            </p>
+            <div className="mt-4 grid gap-4 md:grid-cols-2">
+              {winners.map((winner) => (
+                <article
+                  key={winner.title}
+                  className="overflow-hidden rounded-xl border border-white/[0.1] bg-white/[0.02]"
+                >
+                  <img
+                    src={winner.image}
+                    alt={winner.alt}
+                    width={1280}
+                    height={720}
+                    className="aspect-[16/9] w-full object-cover"
+                  />
+                  <div className="p-4 md:p-5">
+                    <p className="font-mono-tech text-[11px] tracking-[0.14em] text-[#ccff00]">
+                      {winner.place}
+                    </p>
+                    <h4 className="font-display mt-1.5 text-[22px] font-semibold tracking-[-0.02em] text-white">
+                      {winner.title}
+                    </h4>
+                    <p className="mt-1 font-mono-tech text-[11px] text-[#8b95a7]">
+                      {winner.team}
+                    </p>
+                    <p className="mt-3 text-[14px] leading-6 text-[#9aa5b8]">
+                      {winner.summary}
+                    </p>
+                    <div className="mt-4 flex flex-wrap gap-x-4 gap-y-2 font-mono-tech text-[11px]">
+                      <a
+                        href={winner.githubUrl}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="text-white/70 transition-colors hover:text-white"
+                      >
+                        GitHub ↗
+                      </a>
+                      {'youtubeUrl' in winner ? (
+                        <a
+                          href={winner.youtubeUrl}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="text-[#ccff00] transition-colors hover:text-white"
+                        >
+                          YouTube ↗
+                        </a>
+                      ) : null}
+                    </div>
+                  </div>
+                </article>
+              ))}
+            </div>
+
+            <p className="font-mono-tech mt-12 text-[11px] tracking-[0.18em] text-[#ccff00]">
+              SUBMISSIONS
+            </p>
+            <ul className="mt-4 divide-y divide-white/[0.07] border-y border-white/[0.1]">
+              {submissions.map((item) => (
+                <li
+                  key={item.title}
+                  className="grid gap-3 py-4 md:grid-cols-[minmax(0,1fr)_auto] md:items-center"
+                >
+                  <div className="min-w-0">
+                    <p className="text-[15px] font-semibold text-white">
+                      {item.title}
+                      <span className="ml-2 font-mono-tech text-[11px] font-normal text-[#8b95a7]">
+                        {item.members}
+                      </span>
+                    </p>
+                    <p className="mt-1 text-[13px] leading-5 text-[#8b95a7]">
+                      {item.summary}
+                    </p>
+                  </div>
+                  <div className="flex flex-wrap gap-x-4 gap-y-1 font-mono-tech text-[11px]">
+                    {'playUrl' in item ? (
+                      <a
+                        href={item.playUrl}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="text-[#ccff00] transition-colors hover:text-white"
+                      >
+                        플레이 ↗
+                      </a>
+                    ) : null}
+                    <a
+                      href={item.githubUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="text-white/70 transition-colors hover:text-white"
+                    >
+                      GitHub ↗
+                    </a>
+                    {'youtubeUrl' in item ? (
+                      <a
+                        href={item.youtubeUrl}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="text-[#ccff00] transition-colors hover:text-white"
+                      >
+                        YouTube ↗
+                      </a>
+                    ) : null}
+                  </div>
+                </li>
+              ))}
+            </ul>
           </div>
         </div>
       </div>
