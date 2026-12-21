@@ -351,6 +351,71 @@ export function GameJamModal({
             </div>
 
             <p className="font-mono-tech mt-10 text-[11px] tracking-[0.18em] text-[#ccff00]">
+              MATERIALS
+            </p>
+            <div className="mt-4 grid gap-4 md:grid-cols-2">
+              <a
+                href="/gamejam-2026-opening.pdf"
+                target="_blank"
+                rel="noreferrer"
+                className="group overflow-hidden rounded-xl border border-white/[0.1] bg-white/[0.02] transition-all duration-300 hover:-translate-y-0.5 hover:border-[#ccff00]/50 hover:shadow-[0_18px_40px_-24px_rgb(204_255_0/0.35)]"
+              >
+                <img
+                  src="/gamejam-2026-opening.webp"
+                  alt="이게모임 게임잼'26 오프닝 자료 첫 장"
+                  width={1920}
+                  height={1080}
+                  className="aspect-video w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+                />
+                <div className="flex items-end justify-between gap-3 p-4">
+                  <div>
+                    <p className="text-[15px] font-semibold text-white">
+                      오프닝 자료
+                    </p>
+                    <p className="mt-1 text-[13px] leading-5 text-[#8b95a7]">
+                      현장 안내와 제출 QR이 담긴 PDF
+                    </p>
+                  </div>
+                  <span className={solidBtn}>
+                    PDF
+                    <span aria-hidden="true">↗</span>
+                  </span>
+                </div>
+              </a>
+              <button
+                type="button"
+                onClick={() =>
+                  openVideo('주제 공개', [
+                    {
+                      label: '주제 공개',
+                      src: '/games/videos/singularity-reveal.mp4',
+                    },
+                  ])
+                }
+                className="group overflow-hidden rounded-xl border border-white/[0.1] bg-white/[0.02] text-left transition-all duration-300 hover:-translate-y-0.5 hover:border-[#ccff00]/50 hover:shadow-[0_18px_40px_-24px_rgb(204_255_0/0.35)]"
+              >
+                <img
+                  src="/games/singularity-reveal.webp"
+                  alt="주제 공개 영상 썸네일. 블랙홀과 특이점 타이틀"
+                  width={1280}
+                  height={720}
+                  className="aspect-video w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+                />
+                <div className="flex items-end justify-between gap-3 p-4">
+                  <div>
+                    <p className="text-[15px] font-semibold text-white">
+                      주제 공개
+                    </p>
+                    <p className="mt-1 text-[13px] leading-5 text-[#8b95a7]">
+                      현장에서 상영한 특이점 트레일러
+                    </p>
+                  </div>
+                  <span className={solidBtn}>영상</span>
+                </div>
+              </button>
+            </div>
+
+            <p className="font-mono-tech mt-10 text-[11px] tracking-[0.18em] text-[#ccff00]">
               RESULTS
             </p>
             <div className="mt-4 grid gap-4 md:grid-cols-2">
@@ -417,7 +482,7 @@ export function GameJamModal({
                           <JamLink
                             href={winner.youtubeUrl}
                             label="YouTube"
-                            tone={'playUrl' in winner ? 'ghost' : 'solid'}
+                            tone="solid"
                           />
                         ) : null}
                         <JamLink href={winner.githubUrl} label="GitHub" />

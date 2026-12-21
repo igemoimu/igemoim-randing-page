@@ -403,21 +403,21 @@ function GameDetailModal({
                     </a>
                   ) : null}
                   <a
+                    href={game.youtubeUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex h-10 items-center gap-2 rounded-full bg-white px-5 text-[13px] font-semibold text-[#06070a] transition-colors hover:bg-[#38d6f5]"
+                  >
+                    YouTube
+                    <span aria-hidden="true">↗</span>
+                  </a>
+                  <a
                     href={game.githubUrl}
                     target="_blank"
                     rel="noreferrer"
                     className="inline-flex h-10 items-center gap-2 rounded-full border border-white/[0.16] bg-white/[0.03] px-4 text-[13px] font-medium text-white transition-colors hover:border-white/40 hover:bg-white/[0.08]"
                   >
                     GitHub
-                    <span aria-hidden="true">↗</span>
-                  </a>
-                  <a
-                    href={game.youtubeUrl}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="inline-flex h-10 items-center gap-2 rounded-full border border-white/[0.16] bg-white/[0.03] px-4 text-[13px] font-medium text-white transition-colors hover:border-white/40 hover:bg-white/[0.08]"
-                  >
-                    YouTube
                     <span aria-hidden="true">↗</span>
                   </a>
                 </>
