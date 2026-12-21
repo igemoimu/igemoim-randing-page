@@ -82,7 +82,7 @@ export function ConferenceModal({
         aria-labelledby={titleId}
         className={`relative z-10 flex max-h-[min(88svh,860px)] w-full max-w-[980px] flex-col overflow-hidden rounded-2xl border border-white/[0.14] bg-[#0a0c12] shadow-[0_32px_90px_-20px_rgb(0_0_0/0.85)] ${leaving ? 'modal-panel-out' : 'modal-panel-in'}`}
       >
-        <div className="flex items-center justify-between border-b border-white/[0.08] px-5 py-4 md:px-7">
+        <div className="flex shrink-0 items-center justify-between border-b border-white/[0.08] px-5 py-4 md:px-7">
           {view === 'overview' ? (
             <p className="font-mono-tech text-[11px] tracking-[0.2em] text-[#38d6f5]">
               CONFERENCE
@@ -105,7 +105,10 @@ export function ConferenceModal({
           </button>
         </div>
 
-        <div ref={scrollRef} className="overflow-y-auto overflow-x-hidden">
+        <div
+          ref={scrollRef}
+          className="min-h-0 flex-1 overflow-y-auto overflow-x-hidden overscroll-contain"
+        >
           <div className={viewAnimClass} onAnimationEnd={onViewAnimEnd}>
             {view === 'overview' ? (
               <Overview

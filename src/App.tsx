@@ -55,6 +55,7 @@ function App() {
     const syncFromHash = () => {
       const hash = window.location.hash
       if (hash === '#gamejam') setGameJamOpen(true)
+      if (hash === '#history') setGameDetail(null)
       setPage(hash === '#history' ? 'history' : 'home')
     }
     syncFromHash()
@@ -100,21 +101,30 @@ function App() {
     }
   }
 
+  const scrollLocked = Boolean(
+    conferenceView ||
+      reviewOpen ||
+      gameJamOpen ||
+      menuOpen ||
+      (view !== 'history' && gameDetail),
+  )
+
   useEffect(() => {
-    if (
-      !conferenceView &&
-      !reviewOpen &&
-      !gameJamOpen &&
-      !menuOpen &&
-      !gameDetail
-    )
-      return
-    const prev = document.body.style.overflow
-    document.body.style.overflow = 'hidden'
+    document.body.style.overflow = scrollLocked ? 'hidden' : ''
     return () => {
-      document.body.style.overflow = prev
+      document.body.style.overflow = ''
     }
-  }, [conferenceView, reviewOpen, gameJamOpen, menuOpen, gameDetail])
+  }, [scrollLocked])
+
+  useEffect(() => {
+    if (!menuOpen) return
+    const mq = window.matchMedia('(min-width: 768px)')
+    const onChange = (event: MediaQueryListEvent) => {
+      if (event.matches) setMenuOpen(false)
+    }
+    mq.addEventListener('change', onChange)
+    return () => mq.removeEventListener('change', onChange)
+  }, [menuOpen])
 
   const copyEmail = async () => {
     try {

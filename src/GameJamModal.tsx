@@ -353,7 +353,7 @@ export function GameJamModal({
         aria-labelledby={titleId}
         className={`relative z-10 flex max-h-[min(88svh,860px)] w-full max-w-[1080px] flex-col overflow-hidden rounded-2xl border border-white/[0.14] bg-[#0a0c12] shadow-[0_32px_90px_-20px_rgb(0_0_0/0.85)] ${leaving ? 'modal-panel-out' : 'modal-panel-in'}`}
       >
-        <div className="flex items-center justify-between border-b border-white/[0.08] px-5 py-4 md:px-7">
+        <div className="flex shrink-0 items-center justify-between border-b border-white/[0.08] px-5 py-4 md:px-7">
           <p className="font-mono-tech text-[11px] tracking-[0.2em] text-[#ccff00]">
             GAME JAM ’26
           </p>
@@ -366,7 +366,7 @@ export function GameJamModal({
           </button>
         </div>
 
-        <div className="overflow-y-auto overflow-x-hidden">
+        <div className="min-h-0 flex-1 overflow-y-auto overflow-x-hidden overscroll-contain">
           <div className="p-5 md:p-8">
             <div className="grid gap-8 md:grid-cols-[minmax(0,1fr)_200px] md:items-start">
               <div>
@@ -484,9 +484,9 @@ export function GameJamModal({
                 return (
                   <article
                     key={winner.title}
-                    className={`group relative overflow-hidden rounded-xl border border-white/[0.1] bg-white/[0.02] ${
+                    className={`group relative overflow-hidden rounded-xl border border-[#ccff00]/35 bg-white/[0.02] ${
                       opensProject
-                        ? 'cursor-pointer transition-all duration-300 hover:-translate-y-0.5 hover:border-[#ccff00]/50 hover:shadow-[0_18px_40px_-24px_rgb(204_255_0/0.35)]'
+                        ? 'cursor-pointer transition-all duration-300 hover:-translate-y-0.5 hover:border-[#ccff00]/60 hover:shadow-[0_18px_40px_-24px_rgb(204_255_0/0.35)]'
                         : ''
                     }`}
                   >
@@ -512,12 +512,14 @@ export function GameJamModal({
                     <div
                       className={`relative z-10 p-4 md:p-5 ${opensProject ? 'pointer-events-none' : ''}`}
                     >
-                      <p className="font-mono-tech text-[11px] tracking-[0.14em] text-[#ccff00]">
-                        {winner.place}
-                      </p>
-                      <h4 className="font-display mt-1.5 text-[22px] font-semibold tracking-[-0.02em] text-white">
-                        {winner.title}
-                      </h4>
+                      <div className="flex items-start justify-between gap-3">
+                        <h4 className="font-display min-w-0 text-[22px] font-semibold tracking-[-0.02em] text-white">
+                          {winner.title}
+                        </h4>
+                        <span className="mt-0.5 inline-flex shrink-0 items-center rounded-full bg-[#ccff00] px-2.5 py-1 text-[12px] font-semibold tracking-[-0.01em] text-[#06070a]">
+                          {winner.place}
+                        </span>
+                      </div>
                       <p className="mt-1 font-mono-tech text-[11px] text-[#8b95a7]">
                         {winner.team}
                       </p>
@@ -552,9 +554,6 @@ export function GameJamModal({
               })}
             </div>
 
-            <p className="font-mono-tech mt-12 text-[11px] tracking-[0.18em] text-[#ccff00]">
-              SUBMISSIONS
-            </p>
             <ul className="mt-4 grid gap-4 sm:grid-cols-2 md:grid-cols-3">
               {submissions.map((item) => (
                 <li
