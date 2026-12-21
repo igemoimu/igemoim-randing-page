@@ -157,7 +157,7 @@ const submissions = [
     image: '/games/singularity-cover.webp',
     alt: '더블 싱귤래리티 메인 화면. 관찰 시작 메뉴가 있는 타이틀',
     githubUrl: 'https://github.com/AmenoRica/games/tree/main/docs/singularity',
-    playUrl: 'https://games.ameno.cc/singularity',
+    playUrl: 'https://douketouka.itch.io/singularity',
   },
   {
     title: '회오리 털 복복',
@@ -166,6 +166,7 @@ const submissions = [
     image: '/games/whirl-cover.webp',
     alt: '회오리 털 복복 메인 화면. 처음부터 메뉴와 고양이 캐릭터',
     githubUrl: 'https://github.com/chohyeonho/2026-jam',
+    playUrl: 'https://chohyeonho.itch.io/cyclone-bokbok',
   },
 ] as const
 
@@ -234,6 +235,7 @@ export function GameJamModal({
     clips: readonly { label: string; src: string }[]
   } | null>(null)
   const [clipIndex, setClipIndex] = useState(0)
+  const [videoLeaving, setVideoLeaving] = useState(false)
 
   const requestClose = useCallback(() => {
     if (leaving) return
@@ -247,21 +249,32 @@ export function GameJamModal({
     clips: readonly { label: string; src: string }[],
   ) => {
     setClipIndex(0)
+    setVideoLeaving(false)
     setVideo({ title, clips })
   }
+
+  const requestVideoClose = useCallback(() => {
+    if (!video || videoLeaving) return
+    setVideoLeaving(true)
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    window.setTimeout(() => {
+      setVideo(null)
+      setVideoLeaving(false)
+    }, reduce ? 0 : 120)
+  }, [video, videoLeaving])
 
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key !== 'Escape') return
       if (video) {
-        setVideo(null)
+        requestVideoClose()
         return
       }
       requestClose()
     }
     window.addEventListener('keydown', onKeyDown)
     return () => window.removeEventListener('keydown', onKeyDown)
-  }, [requestClose, video])
+  }, [requestClose, requestVideoClose, video])
 
   return createPortal(
     <div
@@ -531,18 +544,20 @@ export function GameJamModal({
         </div>
 
         {video ? (
-          <div className="absolute inset-0 z-20 flex items-center justify-center bg-[#040508]/80 p-4 backdrop-blur-sm">
+          <div
+            className={`absolute inset-0 z-20 flex items-center justify-center bg-[#040508]/80 p-4 backdrop-blur-sm ${videoLeaving ? 'video-veil-out' : 'video-veil-in'}`}
+          >
             <button
               type="button"
               aria-label="영상 닫기"
-              onClick={() => setVideo(null)}
+              onClick={requestVideoClose}
               className="absolute inset-0"
             />
             <div
               role="dialog"
               aria-modal="true"
               aria-labelledby={videoTitleId}
-              className="relative z-10 w-full max-w-[860px] overflow-hidden rounded-2xl border border-white/[0.14] bg-[#0a0c12] shadow-[0_32px_90px_-20px_rgb(0_0_0/0.85)]"
+              className={`relative z-10 w-full max-w-[860px] overflow-hidden rounded-2xl border border-white/[0.14] bg-[#0a0c12] shadow-[0_32px_90px_-20px_rgb(0_0_0/0.85)] ${videoLeaving ? 'video-panel-out' : 'video-panel-in'}`}
             >
               <div className="flex items-center justify-between border-b border-white/[0.08] px-5 py-4">
                 <div>
@@ -558,7 +573,7 @@ export function GameJamModal({
                 </div>
                 <button
                   type="button"
-                  onClick={() => setVideo(null)}
+                  onClick={requestVideoClose}
                   className="inline-flex min-h-[36px] items-center rounded-full border border-white/[0.1] px-3.5 font-mono-tech text-[11px] tracking-[0.12em] text-white/70 transition-colors hover:border-white/30 hover:text-white"
                 >
                   CLOSE

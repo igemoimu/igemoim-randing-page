@@ -336,6 +336,27 @@ li {
   animation: ig-slide-out-b 170ms var(--ease-ui) both;
 }
 
+@keyframes ig-video-in {
+  from { opacity: 0; transform: translateY(8px) scale(0.992); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes ig-video-out {
+  from { opacity: 1; transform: none; }
+  to { opacity: 0; transform: translateY(6px) scale(0.994); }
+}
+.video-veil-in {
+  animation: ig-fade-in 140ms var(--ease-ui) both;
+}
+.video-veil-out {
+  animation: ig-fade-out 120ms var(--ease-ui) both;
+}
+.video-panel-in {
+  animation: ig-video-in 160ms var(--ease-out) both;
+}
+.video-panel-out {
+  animation: ig-video-out 120ms var(--ease-ui) both;
+}
+
 /* Poster rotator */
 @keyframes ig-progress {
   from { transform: scaleX(0); }
@@ -391,7 +412,11 @@ li {
   .modal-view-in-f,
   .modal-view-out-f,
   .modal-view-in-b,
-  .modal-view-out-b {
+  .modal-view-out-b,
+  .video-veil-in,
+  .video-veil-out,
+  .video-panel-in,
+  .video-panel-out {
     animation: none;
   }
 }
