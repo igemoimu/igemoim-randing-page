@@ -171,6 +171,65 @@ const submissions = [
   },
 ] as const
 
+const stills = [
+  {
+    src: '/gamejam-2026-still-reveal.webp',
+    alt: '주제 공개 때 참가자들이 스크린의 특이점을 보고 있는 모습',
+    width: 1350,
+    height: 1800,
+    aspect: 'aspect-[3/2]',
+  },
+  {
+    src: '/gamejam-2026-still-work.webp',
+    alt: '자율주행스튜디오에서 팀별로 게임을 만들고 있는 모습',
+    width: 1800,
+    height: 1350,
+    aspect: 'aspect-[3/2]',
+  },
+  {
+    src: '/gamejam-2026-still-present-1.webp',
+    alt: '게임잼 스크린 앞에서 발표하는 세 참가자',
+    width: 1600,
+    height: 1200,
+    aspect: 'aspect-[4/3]',
+  },
+  {
+    src: '/gamejam-2026-still-present-2.webp',
+    alt: '게임잼 스크린 앞에 선 세 참가자',
+    width: 1600,
+    height: 1200,
+    aspect: 'aspect-[4/3]',
+  },
+  {
+    src: '/gamejam-2026-still-demo-1.webp',
+    alt: '픽셀 아트 게임을 스크린에 띄워 시연하는 발표 현장',
+    width: 1600,
+    height: 1200,
+    aspect: 'aspect-[4/3]',
+  },
+  {
+    src: '/gamejam-2026-still-demo-2.webp',
+    alt: '참가자들이 3D 게임 시연을 보고 있는 발표 현장',
+    width: 1600,
+    height: 1200,
+    aspect: 'aspect-[4/3]',
+  },
+  {
+    src: '/gamejam-2026-still-demo-3.webp',
+    alt: '참가자들이 퍼즐 게임 시연을 보고 있는 발표 현장',
+    width: 1600,
+    height: 1200,
+    aspect: 'aspect-[4/3]',
+  },
+  {
+    src: '/gamejam-2026-still-demo-4.webp',
+    alt: '참가자들이 캐릭터 게임 시연을 보고 있는 발표 현장',
+    width: 1600,
+    height: 1200,
+    aspect: 'aspect-[4/3]',
+  },
+] as const
+
 const ghostBtn =
   'inline-flex h-9 items-center gap-1.5 rounded-full border border-white/[0.18] bg-white/[0.05] px-3.5 text-[12px] font-medium text-white shadow-[inset_0_1px_0_rgb(255_255_255/0.08)] transition-colors hover:border-white/40 hover:bg-white/[0.12]'
 
@@ -598,20 +657,17 @@ export function GameJamModal({
             </div>
 
             <div className="mt-12 grid gap-3 sm:grid-cols-2">
-              <img
-                src="/gamejam-2026-still-reveal.webp"
-                alt="주제 공개 때 참가자들이 스크린의 특이점을 보고 있는 모습"
-                width={1350}
-                height={1800}
-                className="aspect-[3/2] w-full rounded-xl border border-white/[0.1] object-cover"
-              />
-              <img
-                src="/gamejam-2026-still-work.webp"
-                alt="자율주행스튜디오에서 팀별로 게임을 만들고 있는 모습"
-                width={1800}
-                height={1350}
-                className="aspect-[3/2] w-full rounded-xl border border-white/[0.1] object-cover"
-              />
+              {stills.map((still) => (
+                <img
+                  key={still.src}
+                  src={still.src}
+                  alt={still.alt}
+                  width={still.width}
+                  height={still.height}
+                  loading="lazy"
+                  className={`${still.aspect} w-full rounded-xl border border-white/[0.1] object-cover`}
+                />
+              ))}
             </div>
           </div>
         </div>
