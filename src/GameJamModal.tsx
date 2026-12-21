@@ -95,6 +95,7 @@ const winners = [
     alt: 'ENDLESS 엔딩 화면',
     githubUrl: 'https://github.com/26IgemoimJAM/endless',
     youtubeUrl: 'https://youtu.be/xBQ9yzLiGoY?si=oJZTsln1vL9xbYYV',
+    playUrl: 'https://endless-igemoim.vercel.app/',
     opensProject: true,
   },
   {
@@ -405,11 +406,18 @@ export function GameJamModal({
                             onClick={() => openVideo(winner.title, winner.videos)}
                           />
                         ) : null}
+                        {'playUrl' in winner ? (
+                          <JamLink
+                            href={winner.playUrl}
+                            label="플레이"
+                            tone="solid"
+                          />
+                        ) : null}
                         {'youtubeUrl' in winner ? (
                           <JamLink
                             href={winner.youtubeUrl}
                             label="YouTube"
-                            tone="solid"
+                            tone={'playUrl' in winner ? 'ghost' : 'solid'}
                           />
                         ) : null}
                         <JamLink href={winner.githubUrl} label="GitHub" />

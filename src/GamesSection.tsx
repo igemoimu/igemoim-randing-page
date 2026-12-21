@@ -61,6 +61,7 @@ const ENDLESS = {
   coverAlt: 'ENDLESS 엔딩 화면. 초록 네온 고리와 숫자 사이에서 캐릭터가 서 있다',
   githubUrl: 'https://github.com/26IgemoimJAM/endless',
   youtubeUrl: 'https://youtu.be/xBQ9yzLiGoY?si=oJZTsln1vL9xbYYV',
+  playUrl: 'https://endless-igemoim.vercel.app/',
   specs: [
     { label: 'GENRE', value: '로딩 바를 무대로 한 미니게임 연속 플레이' },
     { label: 'FLOW', value: '평면 퍼즐 7종 뒤에 3D 미로 · 러너 · 탑 · 큐브 · 비행' },
@@ -390,6 +391,17 @@ function GameDetailModal({
             <div className="flex flex-wrap gap-2.5">
               {game.code === '02' ? (
                 <>
+                  {'playUrl' in game ? (
+                    <a
+                      href={game.playUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="inline-flex h-10 items-center gap-2 rounded-full bg-white px-5 text-[13px] font-semibold text-[#06070a] transition-colors hover:bg-[#38d6f5]"
+                    >
+                      플레이
+                      <span aria-hidden="true">↗</span>
+                    </a>
+                  ) : null}
                   <a
                     href={game.githubUrl}
                     target="_blank"
@@ -403,7 +415,7 @@ function GameDetailModal({
                     href={game.youtubeUrl}
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex h-10 items-center gap-2 rounded-full bg-white px-5 text-[13px] font-semibold text-[#06070a] transition-colors hover:bg-[#38d6f5]"
+                    className="inline-flex h-10 items-center gap-2 rounded-full border border-white/[0.16] bg-white/[0.03] px-4 text-[13px] font-medium text-white transition-colors hover:border-white/40 hover:bg-white/[0.08]"
                   >
                     YouTube
                     <span aria-hidden="true">↗</span>
