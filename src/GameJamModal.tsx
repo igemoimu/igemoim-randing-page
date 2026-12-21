@@ -126,7 +126,7 @@ const submissions = [
   },
   {
     title: '인간실격',
-    members: '경규찬, 권우석, 혜민',
+    members: '경규찬, 권우석, 김혜민',
     summary: '사람을 받지 않는 시설의 비인간 개체 출입 심사를 통과하는 1인칭 게임입니다.',
     image: '/games/human-cover.webp',
     alt: '인간실격 메인 화면. I am Not Human 타이틀이 보이는 시설 입구',

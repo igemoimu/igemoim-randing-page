@@ -24,6 +24,7 @@ export const reviewSessions: readonly ReviewSession[] = [
     id: '2026-09-23',
     code: '01',
     date: '2026. 9. 23. (수)',
+    time: '18:10',
     venue: '미래관 232호',
     summary:
       '오버워치의 로드호그와 솜브라 리워크안을 중심으로, 플레이어가 겪는 위기 대응 난이도를 어떻게 설계하고 조절할지 다뤘습니다.',
