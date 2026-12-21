@@ -18,7 +18,6 @@ export function ReviewModal({
   const pendingView = useRef<ReviewView | null>(null)
   const [view, setView] = useState<ReviewView>(initialView)
   const [phase, setPhase] = useState<'in' | 'out'>('in')
-  const [dir, setDir] = useState<'forward' | 'back'>('forward')
   const [moved, setMoved] = useState(false)
   const [leaving, setLeaving] = useState(false)
 
@@ -41,7 +40,7 @@ export function ReviewModal({
     return () => window.removeEventListener('keydown', onKeyDown)
   }, [requestClose])
 
-  const goTo = (next: ReviewView, direction?: 'forward' | 'back') => {
+  const goTo = (next: ReviewView) => {
     if (leaving || next === view || phase === 'out') return
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
     if (reduce) {
@@ -50,7 +49,6 @@ export function ReviewModal({
     }
     pendingView.current = next
     setMoved(true)
-    setDir(direction ?? (next === 'overview' ? 'back' : 'forward'))
     setPhase('out')
   }
 
@@ -63,12 +61,8 @@ export function ReviewModal({
 
   const viewAnimClass = moved
     ? phase === 'in'
-      ? dir === 'forward'
-        ? 'modal-view-in-f'
-        : 'modal-view-in-b'
-      : dir === 'forward'
-        ? 'modal-view-out-f'
-        : 'modal-view-out-b'
+      ? 'modal-view-in'
+      : 'modal-view-out'
     : undefined
 
   const activeIndex =
@@ -102,7 +96,7 @@ export function ReviewModal({
           ) : (
             <button
               type="button"
-              onClick={() => goTo('overview', 'back')}
+              onClick={() => goTo('overview')}
               className="inline-flex min-h-[36px] items-center gap-2 font-mono-tech text-[11px] tracking-[0.14em] text-[#38d6f5] transition-colors hover:text-white"
             >
               ← 목록
@@ -131,12 +125,12 @@ export function ReviewModal({
                     ? reviewSessions[activeIndex + 1]
                     : null
                 }
-                onSelect={(id, direction) => goTo(id, direction)}
+                onSelect={(id) => goTo(id)}
               />
             ) : (
               <Overview
                 titleId={titleId}
-                onSelect={(id) => goTo(id, 'forward')}
+                onSelect={(id) => goTo(id)}
               />
             )}
           </div>
@@ -273,7 +267,7 @@ function SessionDetail({
   session: ReviewSession
   prevSession: ReviewSession | null
   nextSession: ReviewSession | null
-  onSelect: (id: ReviewSession['id'], direction: 'forward' | 'back') => void
+  onSelect: (id: ReviewSession['id']) => void
 }) {
   return (
     <div className="p-5 md:p-8">
@@ -390,7 +384,7 @@ function SessionDetail({
           {prevSession ? (
             <button
               type="button"
-              onClick={() => onSelect(prevSession.id, 'back')}
+              onClick={() => onSelect(prevSession.id)}
               className="inline-flex items-center gap-2 font-mono-tech text-[11px] text-white/75 transition-colors hover:text-[#38d6f5]"
             >
               ← {prevSession.code} · {prevSession.date}
@@ -401,7 +395,7 @@ function SessionDetail({
           {nextSession ? (
             <button
               type="button"
-              onClick={() => onSelect(nextSession.id, 'forward')}
+              onClick={() => onSelect(nextSession.id)}
               className="inline-flex items-center gap-2 font-mono-tech text-[11px] text-white/75 transition-colors hover:text-[#38d6f5]"
             >
               {nextSession.code} · {nextSession.date} →

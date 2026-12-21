@@ -323,17 +323,11 @@ li {
 .modal-panel-out {
   animation: ig-pop-out 180ms var(--ease-ui) both;
 }
-.modal-view-in-f {
-  animation: ig-slide-in-f 260ms var(--ease-out) both;
+.modal-view-in {
+  animation: ig-fade-in 200ms var(--ease-ui) both;
 }
-.modal-view-out-f {
-  animation: ig-slide-out-f 170ms var(--ease-ui) both;
-}
-.modal-view-in-b {
-  animation: ig-slide-in-b 260ms var(--ease-out) both;
-}
-.modal-view-out-b {
-  animation: ig-slide-out-b 170ms var(--ease-ui) both;
+.modal-view-out {
+  animation: ig-fade-out 180ms var(--ease-ui) both;
 }
 
 @keyframes ig-video-in {
@@ -409,10 +403,8 @@ li {
   .modal-veil-out,
   .modal-panel-in,
   .modal-panel-out,
-  .modal-view-in-f,
-  .modal-view-out-f,
-  .modal-view-in-b,
-  .modal-view-out-b,
+  .modal-view-in,
+  .modal-view-out,
   .video-veil-in,
   .video-veil-out,
   .video-panel-in,

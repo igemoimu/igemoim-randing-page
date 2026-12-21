@@ -18,7 +18,6 @@ export function ConferenceModal({
   const pendingView = useRef<ConferenceView | null>(null)
   const [view, setView] = useState<ConferenceView>(initialView)
   const [phase, setPhase] = useState<'in' | 'out'>('in')
-  const [dir, setDir] = useState<'forward' | 'back'>('forward')
   const [moved, setMoved] = useState(false)
   const [leaving, setLeaving] = useState(false)
 
@@ -50,7 +49,6 @@ export function ConferenceModal({
     }
     pendingView.current = next
     setMoved(true)
-    setDir(next === 'overview' ? 'back' : 'forward')
     setPhase('out')
   }
 
@@ -63,12 +61,8 @@ export function ConferenceModal({
 
   const viewAnimClass = moved
     ? phase === 'in'
-      ? dir === 'forward'
-        ? 'modal-view-in-f'
-        : 'modal-view-in-b'
-      : dir === 'forward'
-        ? 'modal-view-out-f'
-        : 'modal-view-out-b'
+      ? 'modal-view-in'
+      : 'modal-view-out'
     : undefined
 
   return createPortal(
