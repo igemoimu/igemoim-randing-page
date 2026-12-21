@@ -201,29 +201,6 @@ li {
   transform-origin: left;
 }
 
-/* Crew column top accent sweep */
-.crew-cell {
-  position: relative;
-  transition: background-color 240ms var(--ease-ui);
-}
-
-.crew-cell::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 2px;
-  background: var(--accent);
-  transform: scaleX(0);
-  transform-origin: left;
-  transition: transform 360ms var(--ease-out);
-}
-
-.crew-cell:hover::before {
-  transform: scaleX(1);
-}
-
 /* Mascot studio spotlight (melts black-backed logo seamlessly onto obsidian ground) */
 .mascot-blend {
   mix-blend-mode: lighten;

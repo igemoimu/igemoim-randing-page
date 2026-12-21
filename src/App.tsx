@@ -11,7 +11,6 @@ const CONTACT_MAILTO = `mailto:${CONTACT_EMAIL}`
 const navItems = [
   { href: '#activity', label: 'ACTIVITY' },
   { href: '#games', label: 'GAMES' },
-  { href: '#crew', label: 'CREW' },
   { href: '#history', label: 'HISTORY' },
 ] as const
 
@@ -29,33 +28,6 @@ const terms = [
     name: '김한결',
     year: '26학번',
     current: true,
-  },
-] as const
-
-const tracks = [
-  {
-    code: '01',
-    role: 'DESIGN',
-    title: 'PLANNER',
-    body: '이 게임이 왜 재미있는지를 먼저 고민해요. 세계관이든 시스템이든, 플레이어가 뭘 하게 될지부터 같이 그려봅니다.',
-  },
-  {
-    code: '02',
-    role: 'ENGINEERING',
-    title: 'PROGRAMMER',
-    body: '상상했던 내용을 실제로 움직이게 만들어요. 구현하고, 테스트하고, 다시 고치면서 게임을 만듭니다.',
-  },
-  {
-    code: '03',
-    role: 'VISUAL',
-    title: 'ARTIST',
-    body: '게임의 분위기를 담당해요. 캐릭터, UI, 이펙트까지, 이 게임이 어떤 느낌인지 눈으로 보이게 합니다.',
-  },
-  {
-    code: '04',
-    role: 'GROWTH',
-    title: 'MARKETER',
-    body: '만든 게임이 묻히지 않게 밖으로 내보내는 역할이에요. 소개 글이든 영상이든, 사람들에게 게임을 접하게 만듭니다.',
   },
 ] as const
 
@@ -351,55 +323,6 @@ function App() {
         />
 
         <GamesSection detail={gameDetail} onDetailChange={setGameDetail} />
-
-        <section
-          id="crew"
-          className="relative border-t border-white/[0.08] py-24 md:py-32"
-          aria-labelledby="crew-h"
-        >
-          <div className="mx-auto max-w-[1320px] px-5 md:px-10">
-            <div>
-              <p className="font-mono-tech text-[11px] tracking-[0.22em] text-[#38d6f5]">
-                03 / CREW
-              </p>
-              <h2
-                id="crew-h"
-                className="font-display mt-3 text-[clamp(30px,4vw,52px)] font-semibold leading-[1.08] tracking-[-0.03em] text-white"
-              >
-                역할
-              </h2>
-            </div>
-
-            <div className="mt-14 grid border-t border-white/[0.08] sm:grid-cols-2 lg:grid-cols-4">
-              {tracks.map((track, index) => (
-                <article
-                  key={track.code}
-                  className={`crew-cell flex flex-col justify-between border-b border-white/[0.08] p-7 hover:bg-white/[0.025] md:p-8 ${
-                    index > 0 ? 'lg:border-l' : ''
-                  } ${index % 2 === 1 ? 'sm:border-l' : ''}`}
-                >
-                  <div>
-                    <div className="flex items-center justify-between">
-                      <span className="font-mono-tech text-[11px] tracking-[0.16em] text-[#38d6f5]">
-                        {track.role}
-                      </span>
-                      <span className="font-display text-[36px] font-semibold leading-none tracking-[-0.04em] text-white/[0.12]">
-                        {track.code}
-                      </span>
-                    </div>
-                    <h3 className="font-display mt-10 text-[26px] font-semibold leading-none tracking-[-0.025em] text-white">
-                      {track.title}
-                    </h3>
-                    <p className="mt-4 text-[14px] leading-7 text-[#9aa5b8]">
-                      {track.body}
-                    </p>
-                  </div>
-                </article>
-              ))}
-            </div>
-          </div>
-        </section>
-
       </main>
 
       <footer
@@ -415,7 +338,7 @@ function App() {
         <div className="relative z-10 mx-auto max-w-[1320px] px-5 md:px-10">
           <div className="max-w-3xl">
             <p className="font-mono-tech text-[11px] tracking-[0.22em] text-[#38d6f5]">
-              04 / JOIN US
+              03 / JOIN US
             </p>
             <h2
               id="join-h"
