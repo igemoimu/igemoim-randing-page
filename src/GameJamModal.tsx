@@ -107,6 +107,7 @@ const winners = [
     image: '/games/fly-cover.webp',
     alt: 'Fly me to the singularity 플레이 화면. 궤도 밖에서 중력건으로 발판을 당기는 장면',
     githubUrl: 'https://github.com/papa0601/gamejam',
+    playUrl: 'https://tina445.itch.io/fly-me-from-the-singularity',
     videos: [{ label: '시연', src: '/games/videos/fly.mp4' }],
   },
 ] as const
@@ -150,6 +151,7 @@ const submissions = [
     image: '/games/noa-cover.webp',
     alt: 'NOA 메인 화면. START와 QUIT 버튼이 있는 타이틀',
     githubUrl: 'https://github.com/donghyun2-git/Noah',
+    youtubeUrl: 'https://youtu.be/WTDW4K8umUA?si=xbWlXWdmvaQKyrqV',
   },
   {
     title: '더블 싱귤러리티',
@@ -527,16 +529,16 @@ export function GameJamModal({
                         {winner.summary}
                       </p>
                       <div className="pointer-events-auto mt-4 flex flex-wrap gap-2">
-                        {'videos' in winner ? (
-                          <JamVideoButton
-                            onClick={() => openVideo(winner.title, winner.videos)}
-                          />
-                        ) : null}
                         {'playUrl' in winner ? (
                           <JamLink
                             href={winner.playUrl}
                             label="플레이"
                             tone="solid"
+                          />
+                        ) : null}
+                        {'videos' in winner ? (
+                          <JamVideoButton
+                            onClick={() => openVideo(winner.title, winner.videos)}
                           />
                         ) : null}
                         {'youtubeUrl' in winner ? (
@@ -578,15 +580,22 @@ export function GameJamModal({
                       {item.summary}
                     </p>
                     <div className="mt-4 flex flex-wrap gap-2">
+                      {'playUrl' in item ? (
+                        <JamLink
+                          href={item.playUrl}
+                          label="플레이"
+                          tone="solid"
+                        />
+                      ) : null}
                       {'videos' in item ? (
                         <JamVideoButton
                           onClick={() => openVideo(item.title, item.videos)}
                         />
                       ) : null}
-                      {'playUrl' in item ? (
+                      {'youtubeUrl' in item ? (
                         <JamLink
-                          href={item.playUrl}
-                          label="플레이"
+                          href={item.youtubeUrl}
+                          label="YouTube"
                           tone="solid"
                         />
                       ) : null}
